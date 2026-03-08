@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title desc">
+  <title id="title">Bayous River Knot Symbol</title>
+  <desc id="desc">Nautical rope diagram of a river knot on aged parchment ground. Sepia ink, hand-drawn character, cross-over marks at intersections. Visual register: rope diagram, nautical chart, field notebook.</desc>
+
+  <defs>
+    <!-- Hand-drawn line wobble -->
+    <filter id="handdrawn" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" seed="31" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- Parchment texture -->
+    <filter id="parchment">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="5" seed="14" result="tex"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.94  0 0 0 0 0.88  0 0 0 0 0.72  0 0 0 0.35 0" result="tinted"/>
+      <feBlend in="SourceGraphic" in2="tinted" mode="multiply"/>
+    </filter>
+    <!-- Ink bleed at tips -->
+    <filter id="inkbleed">
+      <feGaussianBlur stdDeviation="0.6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Ground: aged parchment / river chart paper -->
+  <rect width="400" height="400" fill="#F0E8CC"/>
+  <rect width="400" height="400" fill="#E8DDB8" filter="url(#parchment)" opacity="0.7"/>
+
+  <!-- Border: simple ruled line like chart margin -->
+  <rect x="24" y="24" width="352" height="352"
+        fill="none" stroke="#8B6914" stroke-width="1.5" filter="url(#handdrawn)" opacity="0.5"/>
+  <rect x="28" y="28" width="344" height="344"
+        fill="none" stroke="#8B6914" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- River Knot — a stylized overhand/figure knot adapted as a river symbol -->
+  <!-- The knot form: two loops that cross, with rope tails extending to cardinal edges -->
+  <!-- Drawn as a continuous rope path with under/over crossings indicated by gaps -->
+
+  <!-- Rope: warm sepia brown, thick enough to show twist -->
+  <!-- Left tail coming in from left -->
+  <path d="M 60 200 C 100 200, 120 200, 140 190"
+        fill="none" stroke="#6B4A0A" stroke-width="12" stroke-linecap="round"
+        filter="url(#handdrawn)"/>
+  <!-- Add rope highlight (twist) -->
+  <path d="M 60 200 C 100 200, 120 200, 140 190"
+        fill="none" stroke="#A07828" stroke-width="4" stroke-linecap="round"
+        stroke-dasharray="6 8" opacity="0.5"/>
+
+  <!-- Loop 1: left-side loop going up and over -->
+  <path d="M 140 190 C 148 170, 162 148, 180 142 C 198 136, 216 142, 226 158 C 236 172, 236 192, 224 204"
+        fill="none" stroke="#6B4A0A" stroke-width="12" stroke-linecap="round"
+        filter="url(#handdrawn)"/>
+  <path d="M 140 190 C 148 170, 162 148, 180 142 C 198 136, 216 142, 226 158 C 236 172, 236 192, 224 204"
+        fill="none" stroke="#A07828" stroke-width="4" stroke-linecap="round"
+        stroke-dasharray="6 8" opacity="0.5"/>
+
+  <!-- Cross-over: rope passes under — gap (parchment color) to show under-crossing -->
+  <!-- This is where the second rope passes over -->
+  <path d="M 218 196 C 215 200, 212 204, 208 206"
+        fill="none" stroke="#F0E8CC" stroke-width="15"/>
+
+  <!-- Loop 2: right-side loop going down and under -->
+  <path d="M 224 204 C 218 218, 204 232, 188 236 C 172 240, 156 232, 150 218 C 144 204, 148 186, 160 178"
+        fill="none" stroke="#6B4A0A" stroke-width="12" stroke-linecap="round"
+        filter="url(#handdrawn)"/>
+  <path d="M 224 204 C 218 218, 204 232, 188 236 C 172 240, 156 232, 150 218 C 144 204, 148 186, 160 178"
+        fill="none" stroke="#A07828" stroke-width="4" stroke-linecap="round"
+        stroke-dasharray="6 8" opacity="0.5"/>
+
+  <!-- Over-crossing cover — second rope crosses over first here -->
+  <path d="M 163 182 C 166 179, 170 177, 174 176"
+        fill="none" stroke="#F0E8CC" stroke-width="15"/>
+
+  <!-- Connecting path through the knot center -->
+  <path d="M 160 178 C 168 170, 180 166, 192 168 C 204 170, 212 178, 212 190 C 212 200, 206 208, 196 210 C 186 212, 176 208, 172 200 C 168 192, 170 182, 178 178"
+        fill="none" stroke="#6B4A0A" stroke-width="12" stroke-linecap="round"
+        filter="url(#handdrawn)"/>
+  <path d="M 160 178 C 168 170, 180 166, 192 168 C 204 170, 212 178, 212 190 C 212 200, 206 208, 196 210 C 186 212, 176 208, 172 200 C 168 192, 170 182, 178 178"
+        fill="none" stroke="#A07828" stroke-width="4" stroke-linecap="round"
+        stroke-dasharray="6 8" opacity="0.5"/>
+
+  <!-- Right tail going out right -->
+  <path d="M 212 190 C 240 190, 280 196, 340 196"
+        fill="none" stroke="#6B4A0A" stroke-width="12" stroke-linecap="round"
+        filter="url(#handdrawn)"/>
+  <path d="M 212 190 C 240 190, 280 196, 340 196"
+        fill="none" stroke="#A07828" stroke-width="4" stroke-linecap="round"
+        stroke-dasharray="6 8" opacity="0.5"/>
+
+  <!-- Annotation marks — small x marks at crossing points, like a diagram -->
+  <g fill="none" stroke="#6B4A0A" stroke-width="1.5" opacity="0.6" filter="url(#handdrawn)">
+    <line x1="188" y1="174" x2="196" y2="182"/>
+    <line x1="196" y1="174" x2="188" y2="182"/>
+    <line x1="199" y1="206" x2="207" y2="214"/>
+    <line x1="207" y1="206" x2="199" y2="214"/>
+  </g>
+
+  <!-- Small annotation: "FLOOD KNOT" in period handwriting style -->
+  <text x="200" y="290" font-family="Georgia, serif" font-size="13" font-style="italic"
+        text-anchor="middle" fill="#6B4A0A" opacity="0.55" filter="url(#handdrawn)">flood knot</text>
+  <line x1="148" y1="294" x2="252" y2="294" stroke="#6B4A0A" stroke-width="0.8" opacity="0.35"/>
+
+  <!-- Region label -->
+  <text x="200" y="374" font-family="Georgia, serif" font-size="11"
+        letter-spacing="4" text-anchor="middle" fill="#6B4A0A" opacity="0.55"
+        font-variant="small-caps">BAYOUS</text>
+</svg>

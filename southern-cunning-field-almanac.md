@@ -1,5 +1,29 @@
 # The Southern Cunning Field Almanac
 
+---
+
+*What you are holding is a field compendium — not a grimoire in the sense of a spell book, and not a bestiary in the sense of a monster manual. It is an almanac: a document organized by region, season, and exchange, built from documented Southern folklore the way a naturalist builds from field observations. Each entry is anchored to a place, a community, and a source. The symbols, relics, entities, and rituals gathered here are drawn from primary archives, ethnographic fieldwork, and peer-reviewed scholarship. Where something is synthesized or invented, it is marked as such. You are not a tourist in this material. Come to it with the same care you would bring to a library's special collections room.*
+
+---
+
+## Ethics of Use
+
+This compendium was assembled from living and historical traditions belonging to specific communities. The following obligations are not optional.
+
+**On living cultures.** The Gullah Geechee people are a living community with a federally recognized cultural heritage corridor spanning the coastal Southeast. Their traditions appear here as present-tense culture, not historical artifact. Do not excerpt, repurpose, or reproduce Gullah Geechee material outside this document's archival framing without engaging with that community directly.
+
+**On conjure and hoodoo.** African American conjure is a historically situated practice shaped by slavery, segregation, and survival — not a generic aesthetic of "Southern witchcraft." The scholarship this compendium draws on is explicit about that history. Treat the material accordingly.
+
+**On Indigenous sources.** Everglades and Gulf Coast entries that touch on Seminole or Miccosukee lifeways are sourced from tribal publications and official tribal framings. These are community narratives, not game assets.
+
+**On provenance.** Every entry carries an origin marker. If you adapt this material, carry the attribution forward. The LOC, the WPA interviewers, Hurston, the Georgia Writers' Project — these names are not decorative footnotes. They are the chain of custody.
+
+**On the line between documentation and instruction.** Ritual templates in this compendium are narrative mechanics, not procedures. They describe symbolic structures, costs, and consequences for storytelling purposes. Nothing here is written as instruction for use against another person.
+
+**On commodification.** Sweetgrass braids, haint-blue paint, silver dimes, bottle trees — these are not décor. The moment any of this becomes a product detached from its community context, something is lost that cannot be recovered by adding a citation afterward. This document exists in part as a record of that line.
+
+---
+
 ## Executive summary
 
 This report designs a **source-grounded, visually rich, grimoire-style almanac** for worldbuilding that is explicitly rooted in **documented Southern folklore**—with regional fidelity across Appalachia, the Piedmont, the Lowcountry, the bayous, and the Everglades—and with a methodology that treats folklore as **historical, ecological, and cultural evidence**, not interchangeable “spooky vibes.” The recommended core canon centers on primary field collections and ethnographies: **Library of Congress** WPA-era holdings (including the **Born in Slavery** ex–slave narratives and the **Florida Folklife from WPA** collection), Zora Neale Hurston’s fieldwork in Florida and New Orleans, and region-specific compilations like **Georgia Writers’ Project** coastal lore and **Louisiana Writers’ Project** folklore anthologies. citeturn1search3turn2search10turn5search1turn3search11turn2search7turn15search2

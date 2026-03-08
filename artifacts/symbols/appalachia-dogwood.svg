@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title desc">
+  <title id="title">Appalachian Dogwood Symbol</title>
+  <desc id="desc">Woodcut-style bone-white dogwood bloom on near-black ground. Four notched petals radiate from a dense central cluster. Visual register: relief print, carved wood block.</desc>
+
+  <defs>
+    <filter id="woodgrain" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="inkpress" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="4" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- Ground: near-black, slightly warm like aged ink block -->
+  <rect width="400" height="400" fill="#16120D"/>
+
+  <!-- Outer ring impression marks — rough border like block edge -->
+  <rect x="18" y="18" width="364" height="364" rx="4"
+        fill="none" stroke="#2A2318" stroke-width="6" filter="url(#woodgrain)"/>
+  <rect x="24" y="24" width="352" height="352" rx="2"
+        fill="none" stroke="#F0EBD8" stroke-width="1.5" opacity="0.25" filter="url(#woodgrain)"/>
+
+  <!-- Four dogwood petals — bold flat carved shapes, characteristic notched tips -->
+  <!-- Top petal -->
+  <path d="M 200 80
+           C 220 100, 235 130, 230 158
+           C 220 162, 180 162, 170 158
+           C 165 130, 180 100, 200 80 Z"
+        fill="#F0EBD8" filter="url(#inkpress)"/>
+  <!-- Notch at tip of top petal -->
+  <path d="M 192 85 C 196 78, 200 75, 200 80 C 200 80, 204 78, 208 85"
+        fill="#16120D" stroke="#16120D" stroke-width="1"/>
+
+  <!-- Right petal -->
+  <path d="M 320 200
+           C 300 220, 270 235, 242 230
+           C 238 220, 238 180, 242 170
+           C 270 165, 300 180, 320 200 Z"
+        fill="#F0EBD8" filter="url(#inkpress)"/>
+  <!-- Notch at tip -->
+  <path d="M 315 192 C 322 196, 325 200, 320 200 C 320 200, 322 204, 315 208"
+        fill="#16120D" stroke="#16120D" stroke-width="1"/>
+
+  <!-- Bottom petal -->
+  <path d="M 200 320
+           C 180 300, 165 270, 170 242
+           C 180 238, 220 238, 230 242
+           C 235 270, 220 300, 200 320 Z"
+        fill="#F0EBD8" filter="url(#inkpress)"/>
+  <!-- Notch at tip -->
+  <path d="M 208 315 C 204 322, 200 325, 200 320 C 200 320, 196 322, 192 315"
+        fill="#16120D" stroke="#16120D" stroke-width="1"/>
+
+  <!-- Left petal -->
+  <path d="M 80 200
+           C 100 180, 130 165, 158 170
+           C 162 180, 162 220, 158 230
+           C 130 235, 100 220, 80 200 Z"
+        fill="#F0EBD8" filter="url(#inkpress)"/>
+  <!-- Notch at tip -->
+  <path d="M 85 208 C 78 204, 75 200, 80 200 C 80 200, 78 196, 85 192"
+        fill="#16120D" stroke="#16120D" stroke-width="1"/>
+
+  <!-- Petal vein lines — carved channels, dark recesses -->
+  <line x1="200" y1="162" x2="200" y2="96" stroke="#16120D" stroke-width="2.5" opacity="0.7"/>
+  <line x1="242" y1="200" x2="308" y2="200" stroke="#16120D" stroke-width="2.5" opacity="0.7"/>
+  <line x1="200" y1="238" x2="200" y2="304" stroke="#16120D" stroke-width="2.5" opacity="0.7"/>
+  <line x1="158" y1="200" x2="92" y2="200" stroke="#16120D" stroke-width="2.5" opacity="0.7"/>
+
+  <!-- Central cluster — stamens as dense carved dots -->
+  <circle cx="200" cy="200" r="28" fill="#C8B87A" filter="url(#inkpress)"/>
+  <circle cx="200" cy="200" r="22" fill="#A89050"/>
+  <!-- Stamen dots -->
+  <circle cx="200" cy="188" r="3.5" fill="#16120D"/>
+  <circle cx="210" cy="193" r="3" fill="#16120D"/>
+  <circle cx="212" cy="204" r="3.5" fill="#16120D"/>
+  <circle cx="204" cy="212" r="3" fill="#16120D"/>
+  <circle cx="193" cy="210" r="3.5" fill="#16120D"/>
+  <circle cx="188" cy="200" r="3" fill="#16120D"/>
+  <circle cx="192" cy="190" r="3" fill="#16120D"/>
+  <circle cx="200" cy="200" r="4" fill="#16120D"/>
+
+  <!-- Region label — small caps, archival placement -->
+  <text x="200" y="374" font-family="Georgia, serif" font-size="11"
+        letter-spacing="4" text-anchor="middle" fill="#F0EBD8" opacity="0.55"
+        font-variant="small-caps">APPALACHIA</text>
+</svg>

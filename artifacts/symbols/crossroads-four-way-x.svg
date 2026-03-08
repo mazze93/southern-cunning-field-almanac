@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title desc">
+  <title id="title">Crossroads Four-Way X Symbol</title>
+  <desc id="desc">Coin rubbing / metal die: a four-way crossroads sigil in worn pewter on near-black, framed by a circular coin border. Visual register: silver dime, die-struck metal, coin rubbing.</desc>
+
+  <defs>
+    <!-- Metal wear: slight noise, like worn coin surface -->
+    <filter id="coinwear" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" seed="53" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- Rubbing texture: slight smear from graphite/wax rubbing -->
+    <filter id="rubbing" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" seed="37" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+      <feGaussianBlur in="displaced" stdDeviation="0.4"/>
+    </filter>
+    <!-- Metal sheen gradient -->
+    <radialGradient id="coinsheen" cx="42%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#B8AE98"/>
+      <stop offset="40%" stop-color="#8A8070"/>
+      <stop offset="100%" stop-color="#5A5448"/>
+    </radialGradient>
+    <radialGradient id="fieldgrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1C1A16"/>
+      <stop offset="100%" stop-color="#111009"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ground: near-black, like the rubbing paper or dark background -->
+  <rect width="400" height="400" fill="#111009"/>
+
+  <!-- Coin disc — outer rim -->
+  <circle cx="200" cy="200" r="158" fill="#5A5448" filter="url(#coinwear)"/>
+  <!-- Coin face field -->
+  <circle cx="200" cy="200" r="148" fill="url(#fieldgrad)"/>
+  <!-- Inner field rim — raised edge mark, lighter -->
+  <circle cx="200" cy="200" r="148" fill="none" stroke="url(#coinsheen)"
+          stroke-width="5" filter="url(#coinwear)" opacity="0.7"/>
+
+  <!-- Reeded edge marks around rim — mimics coin milling -->
+  <g stroke="#8A8070" stroke-width="1.5" opacity="0.35">
+    <!-- Generated as radial tick marks around the rim -->
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(0 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(10 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(20 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(30 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(40 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(50 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(60 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(70 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(80 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(90 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(100 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(110 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(120 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(130 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(140 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(150 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(160 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(170 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(180 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(190 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(200 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(210 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(220 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(230 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(240 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(250 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(260 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(270 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(280 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(290 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(300 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(310 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(320 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(330 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(340 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="36" transform="rotate(350 200 200)"/>
+  </g>
+
+  <!-- Engraved inner ring -->
+  <circle cx="200" cy="200" r="125" fill="none" stroke="#8A8070"
+          stroke-width="1.5" filter="url(#rubbing)" opacity="0.5"/>
+
+  <!-- The four-way X sigil — engraved into the coin face -->
+  <!-- Four arms of the X, each with a slight arrow/path end like roads converging -->
+  <!-- Diagonal arms first (the X) -->
+  <line x1="120" y1="120" x2="200" y2="200"
+        stroke="url(#coinsheen)" stroke-width="8" stroke-linecap="round"
+        filter="url(#rubbing)"/>
+  <line x1="280" y1="120" x2="200" y2="200"
+        stroke="url(#coinsheen)" stroke-width="8" stroke-linecap="round"
+        filter="url(#rubbing)"/>
+  <line x1="120" y1="280" x2="200" y2="200"
+        stroke="url(#coinsheen)" stroke-width="8" stroke-linecap="round"
+        filter="url(#rubbing)"/>
+  <line x1="280" y1="280" x2="200" y2="200"
+        stroke="url(#coinsheen)" stroke-width="8" stroke-linecap="round"
+        filter="url(#rubbing)"/>
+
+  <!-- Cardinal arms (the +) — slightly thinner, secondary roads -->
+  <line x1="200" y1="100" x2="200" y2="200"
+        stroke="url(#coinsheen)" stroke-width="5" stroke-linecap="round"
+        filter="url(#rubbing)" opacity="0.7"/>
+  <line x1="200" y1="300" x2="200" y2="200"
+        stroke="url(#coinsheen)" stroke-width="5" stroke-linecap="round"
+        filter="url(#rubbing)" opacity="0.7"/>
+  <line x1="100" y1="200" x2="200" y2="200"
+        stroke="url(#coinsheen)" stroke-width="5" stroke-linecap="round"
+        filter="url(#rubbing)" opacity="0.7"/>
+  <line x1="300" y1="200" x2="200" y2="200"
+        stroke="url(#coinsheen)" stroke-width="5" stroke-linecap="round"
+        filter="url(#rubbing)" opacity="0.7"/>
+
+  <!-- Center intersection: coin-struck raised circle -->
+  <circle cx="200" cy="200" r="16" fill="#5A5448" filter="url(#coinwear)"/>
+  <circle cx="200" cy="200" r="10" fill="url(#coinsheen)" filter="url(#rubbing)" opacity="0.9"/>
+  <circle cx="200" cy="200" r="5" fill="#1C1A16"/>
+
+  <!-- Text around rim: die-stamped lettering, small caps -->
+  <text font-family="Georgia, serif" font-size="10.5" letter-spacing="5.5"
+        fill="#8A8070" opacity="0.6" filter="url(#rubbing)">
+    <textPath href="#rimpath" startOffset="8%">CROSSROADS · CHOICE MADE PHYSICAL · </textPath>
+  </text>
+  <defs>
+    <path id="rimpath" d="M 200 66 A 134 134 0 1 1 199.99 66"/>
+  </defs>
+
+  <!-- Region label (outside coin) -->
+  <text x="200" y="392" font-family="Georgia, serif" font-size="11"
+        letter-spacing="4" text-anchor="middle" fill="#8A8070" opacity="0.5"
+        font-variant="small-caps">CROSSROADS</text>
+</svg>
