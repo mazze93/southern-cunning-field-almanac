@@ -1,0 +1,18 @@
+name = "mazze-leczzare-arc"
+compatibility_date = "2024-01-01"
+
+# Pages config
+pages_build_output_dir = "."
+
+# Worker for poll API
+[[workers]]
+name = "arc-poll-worker"
+main = "workers/poll-worker.js"
+routes = [{ pattern = "arc.mazzleczzare.com/api/*", zone_name = "mazzleczzare.com" }]
+
+# KV namespace for poll storage
+# After first deploy, replace the id below with the real KV namespace ID
+# from: wrangler kv:namespace create ARC_POLLS
+[[kv_namespaces]]
+binding = "ARC_POLLS"
+id      = "REPLACE_WITH_KV_NAMESPACE_ID"

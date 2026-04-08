@@ -1,0 +1,28 @@
+{
+  "assets": [
+    {
+      "id": "cover-novel",
+      "title": "Go South for Cunning — Novel Cover",
+      "caption": "Primary cover. Satina Sandelarr at the crossroads — ivory silk, bayou ground, charms hanging in the cypress. The crossroads pentagram is worked into the platform beneath her feet.",
+      "alt": "Book cover for Go South for Cunning by Mazze LeCzzare. A woman in a torn ivory silk gown stands at the center of a crossroads platform submerged in a moonlit bayou. Moss-draped cypress trees frame her on both sides; voodoo charms hang from the branches. Pentagram symbols are engraved in the concrete at her feet. A full moon glows behind storm clouds. The author's name appears at the bottom.",
+      "src": "/content/art/images/go-south-for-cunning_cover.jpg",
+      "category": "cover"
+    },
+    {
+      "id": "cover-almanac-light",
+      "title": "Southern Cunning Field Almanac — Cover (Light)",
+      "caption": "Field Almanac companion volume, light variant. Crescent moon over a blackwater bayou; ritual bottles, bones, and botanical specimens arranged at the waterline. Occult sigils worked into the treeline.",
+      "alt": "Book cover for Southern Cunning Field Almanac by Mazze LeCzzare. A detailed illustrated scene: a crescent moon hangs over a dark bayou at night, cypress trees draped in Spanish moss framing a receding waterway. In the foreground, ritual bottles, scattered bones, ferns, and wildflowers are arranged at the waterline. Occult symbols and runes are carved into the bark of the trees. The subtitle reads: A Guide to the Occult Traditions and Hoodoo Practices of the Deep South.",
+      "src": "/content/art/images/southern-cunning-field-almanac_cover-light.jpg",
+      "category": "cover"
+    },
+    {
+      "id": "cover-almanac-dark",
+      "title": "Southern Cunning Field Almanac — Cover (Dark)",
+      "caption": "Field Almanac companion volume, dark variant. Heavier atmosphere, deeper blacks, the sigils more prominent. The bird skull and root bundle in the foreground read more clearly at print scale.",
+      "alt": "Alternate book cover for Southern Cunning Field Almanac by Mazze LeCzzare. The same bayou night scene rendered with darker tones and higher contrast. A crescent moon and stars glow above cypress trees. The foreground shows ritual bottles, a bird skull, bones, ferns, and cattails at the water's edge. The subtitle reads: Occult Traditions and Hoodoo Practices of the Deep South.",
+      "src": "/content/art/images/southern-cunning-field-almanac_cover-dark.jpg",
+      "category": "cover"
+    }
+  ]
+}

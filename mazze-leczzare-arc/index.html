@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Advance Reader Copy — Go South for Cunning by Mazze LeCzzare. Early reader preview, not for distribution.">
+
+<title>Go South for Cunning — ARC</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
+
+<!-- Design system -->
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/reader.css">
+<link rel="stylesheet" href="/assets/css/prose.css">
+<link rel="stylesheet" href="/assets/css/field-note.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- ARC notice banner -->
+<div class="arc-banner" role="banner" aria-label="Advance Reader Copy notice">
+  Advance Reader Copy
+  <span aria-hidden="true">·</span>
+  Not for sale or distribution
+  <span aria-hidden="true">·</span>
+  Mazze LeCzzare
+  <span aria-hidden="true">·</span>
+  Uncorrected proof
+</div>
+
+<!-- Primary navigation -->
+<nav class="reader-nav" role="navigation" aria-label="Reader sections">
+  <button
+    class="nav-tab active"
+    data-section="cover"
+    role="tab"
+    aria-selected="true"
+    aria-controls="panel-cover"
+    onclick="navigateTo('cover')"
+  >Cover</button>
+  <button
+    class="nav-tab"
+    data-section="chapters"
+    role="tab"
+    aria-selected="false"
+    aria-controls="panel-chapters"
+    onclick="navigateTo('chapters')"
+  >Chapters</button>
+  <button
+    class="nav-tab"
+    data-section="almanac"
+    role="tab"
+    aria-selected="false"
+    aria-controls="panel-almanac"
+    onclick="navigateTo('almanac')"
+  >Almanac</button>
+  <button
+    class="nav-tab"
+    data-section="art"
+    role="tab"
+    aria-selected="false"
+    aria-controls="panel-art"
+    onclick="navigateTo('art')"
+  >Art</button>
+  <button
+    class="nav-tab"
+    data-section="notes"
+    role="tab"
+    aria-selected="false"
+    aria-controls="panel-notes"
+    onclick="navigateTo('notes')"
+  >Reader Notes</button>
+</nav>
+
+<!-- Chapter subnav — visible only when Chapters is active -->
+<nav
+  id="chapter-nav"
+  class="chapter-nav"
+  role="navigation"
+  aria-label="Chapter list"
+></nav>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN CONTENT
+═══════════════════════════════════════════════════════ -->
+<main id="main-content" class="reader-main">
+
+
+  <!-- ── COVER PANEL ── -->
+  <section
+    id="panel-cover"
+    class="section-panel active"
+    role="tabpanel"
+    aria-labelledby="nav-tab-cover"
+    tabindex="0"
+  >
+    <div class="cover-section">
+
+      <div class="arc-badge" aria-label="Advance Reader Copy">
+        ARC — Early Reader Preview
+      </div>
+
+      <div class="cover-books">
+
+        <!-- Novel cover -->
+        <div class="cover-book">
+          <img
+            id="cover-novel-img"
+            src=""
+            alt="Go South for Cunning by Mazze LeCzzare — novel cover"
+            style="max-width:260px;"
+          >
+          <p class="cover-book-title">Go South for Cunning</p>
+          <p class="cover-book-note">A novel</p>
+        </div>
+
+        <!-- Almanac cover -->
+        <div class="cover-book">
+          <img
+            id="cover-almanac-img"
+            src=""
+            alt="Southern Cunning Field Almanac by Mazze LeCzzare — companion volume cover"
+            style="max-width:220px;"
+          >
+          <p class="cover-book-title">Southern Cunning<br>Field Almanac</p>
+          <p class="cover-book-note">Companion volume — the book Satina carries</p>
+        </div>
+
+      </div>
+
+      <p class="arc-intro-note">
+        This document contains the Invocation and Chapter One of an uncorrected proof.
+        Please do not quote for publication without permission from the author.
+        Reader notes and poll responses are collected anonymously.
+      </p>
+
+      <div style="margin-top: var(--space-md);">
+        <button
+          class="nav-tab active"
+          style="font-size:10px; padding: 12px 28px;"
+          onclick="navigateTo('chapters')"
+          aria-label="Begin reading — go to chapters"
+        >Begin Reading →</button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── CHAPTERS PANEL ── -->
+  <section
+    id="panel-chapters"
+    class="section-panel"
+    role="tabpanel"
+    aria-labelledby="nav-tab-chapters"
+    tabindex="0"
+  >
+    <div id="chapter-content">
+      <div class="loading-state" aria-live="polite">Select a chapter above</div>
+    </div>
+  </section>
+
+
+  <!-- ── ALMANAC PANEL ── -->
+  <section
+    id="panel-almanac"
+    class="section-panel"
+    role="tabpanel"
+    aria-labelledby="nav-tab-almanac"
+    tabindex="0"
+  >
+    <p class="section-label">Field Almanac</p>
+    <h2 class="chapter-title" style="text-align:left; font-size:clamp(16px,3vw,22px); margin-bottom:6px;">
+      The Southern Cunning Field Almanac
+    </h2>
+    <p style="font-family:var(--font-italic); font-style:italic; font-size:14px; color:var(--muted); margin-bottom:var(--space-md); line-height:1.7;">
+      A browsable index of all Field Notes referenced in the novel.
+      Each entry is cross-referenced to its chapter appearance.
+    </p>
+    <div id="almanac-content">
+      <div class="loading-state" aria-live="polite">Loading…</div>
+    </div>
+  </section>
+
+
+  <!-- ── ART PANEL ── -->
+  <section
+    id="panel-art"
+    class="section-panel"
+    role="tabpanel"
+    aria-labelledby="nav-tab-art"
+    tabindex="0"
+  >
+    <p class="section-label">Art &amp; Assets</p>
+    <p style="font-family:var(--font-italic); font-style:italic; font-size:14px; color:var(--muted); margin-bottom:var(--space-md); line-height:1.7;">
+      Cover variants, illustrations, and visual assets for review.
+      Click any image to view full size.
+    </p>
+    <div id="gallery-content">
+      <div class="loading-state" aria-live="polite">Loading…</div>
+    </div>
+  </section>
+
+
+  <!-- ── READER NOTES PANEL ── -->
+  <section
+    id="panel-notes"
+    class="section-panel"
+    role="tabpanel"
+    aria-labelledby="nav-tab-notes"
+    tabindex="0"
+  >
+    <p class="section-label">Reader Notes</p>
+    <p style="font-family:var(--font-italic); font-style:italic; font-size:14px; color:var(--muted); margin-bottom:var(--space-md); line-height:1.7;">
+      Your impressions help shape the final manuscript.
+      All responses are anonymous. Vote once per question.
+    </p>
+
+    <!-- Polls are rendered here by poll.js on init,
+         pulling from each chapter's poll blocks -->
+    <div id="notes-poll-container">
+      <div class="loading-state" aria-live="polite">Loading…</div>
+    </div>
+
+    <aside class="feedback-note" style="margin-top: var(--space-lg);">
+      <h3>About this ARC</h3>
+      <p>
+        This is an uncorrected developmental proof. Voice, pacing, and the
+        Field Note structure are the primary areas where reader response is
+        most useful at this stage.
+      </p>
+      <p class="fn-source" style="margin-top:12px;">
+        Questions and direct notes may be sent to the author directly.<br>
+        Thank you for your time with this manuscript.
+      </p>
+    </aside>
+  </section>
+
+
+</main>
+
+<!-- Fixed bottom bar -->
+<div
+  class="download-bar"
+  role="complementary"
+  aria-label="Reader tools"
+  style="
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(13,11,8,0.96);
+    border-top: 1px solid rgba(61,82,53,0.25);
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 99;
+    backdrop-filter: blur(8px);
+  "
+>
+  <span style="
+    font-family: var(--font-heading);
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  ">Go South for Cunning &mdash; ARC &mdash; Mazze LeCzzare</span>
+
+  <button
+    id="save-pdf-btn"
+    aria-label="Save or print this document as a PDF"
+    style="
+      background: var(--rust);
+      border: none;
+      color: var(--cream);
+      font-family: var(--font-heading);
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      cursor: pointer;
+      transition: background 0.2s;
+    "
+  >Save as PDF</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     INLINE BOOT SCRIPT
+     Handles: cover image loading, hash routing,
+     section switching, PDF button.
+     Module imports are deferred — this runs first.
+═══════════════════════════════════════════════════════ -->
+<script>
+  // ── Section routing ───────────────────────────────
+  // Exposed globally so nav onclick attrs and reader.js can both call it
+  function navigateTo(sectionId, subId) {
+    const hash = subId ? `${sectionId}/${subId}` : sectionId;
+    window.location.hash = hash;
+  }
+
+  function activateSection(sectionId) {
+    // Update nav tabs
+    document.querySelectorAll('.nav-tab[data-section]').forEach(tab => {
+      const active = tab.dataset.section === sectionId;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    // Show/hide panels
+    document.querySelectorAll('.section-panel').forEach(panel => {
+      panel.classList.toggle('active', panel.id === `panel-${sectionId}`);
+    });
+
+    // Chapter subnav visibility
+    const chapterNav = document.getElementById('chapter-nav');
+    if (chapterNav) {
+      chapterNav.classList.toggle('visible', sectionId === 'chapters');
+    }
+
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── Hash router ───────────────────────────────────
+  function handleHash() {
+    const hash    = window.location.hash.replace('#', '') || 'cover';
+    const [section, sub] = hash.split('/');
+    activateSection(section || 'cover');
+    // reader.js picks up the hash too for chapter loading
+  }
+
+  window.addEventListener('hashchange', handleHash);
+
+  // ── Cover images ──────────────────────────────────
+  // Loaded from gallery.json so they stay in sync with the art section
+  async function loadCoverImages() {
+    try {
+      const res  = await fetch('/content/art/gallery.json');
+      if (!res.ok) return;
+      const data = await res.json();
+
+      const novel   = data.assets?.find(a => a.id === 'cover-novel');
+      const almanac = data.assets?.find(a => a.id === 'cover-almanac-light');
+
+      const novelImg   = document.getElementById('cover-novel-img');
+      const almanacImg = document.getElementById('cover-almanac-img');
+
+      if (novel   && novelImg)   { novelImg.src   = novel.src;   novelImg.alt   = novel.alt   || novelImg.alt; }
+      if (almanac && almanacImg) { almanacImg.src  = almanac.src; almanacImg.alt = almanac.alt || almanacImg.alt; }
+    } catch (e) {
+      // Gallery not yet populated — cover images stay blank, no error shown
+    }
+  }
+
+  // ── PDF / print ───────────────────────────────────
+  document.getElementById('save-pdf-btn')?.addEventListener('click', () => window.print());
+
+  // ── Init ──────────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    handleHash();
+    loadCoverImages();
+  });
+</script>
+
+<!-- Reader module — handles chapter loading, subnav, almanac, polls, gallery -->
+<script type="module" src="/assets/js/reader.js"></script>
+
+</body>
+</html>

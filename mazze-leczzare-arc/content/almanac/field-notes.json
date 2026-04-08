@@ -1,0 +1,33 @@
+{
+  "notes": [
+    {
+      "id": "FN-1.1",
+      "number": "1.1",
+      "title": "Crossroads, Standard",
+      "symbol": "X where four bad ideas meet.",
+      "relic": "dime, silver, questionably earned.",
+      "ritual": "Leave it shining in the dust and walk away.",
+      "cost": "Whatever fool picks it up.",
+      "source": "The Southern Cunning Field Almanac, draft margin in lipstick"
+    },
+    {
+      "id": "FN-1.2",
+      "number": "1.2",
+      "title": "Domestic Wards, Coastal",
+      "symbol": "haint‑blue ceiling, doorframe, bad paint job on purpose.",
+      "mechanic": "keeps some things out, keeps some truths in.",
+      "warning": "protection fails under performance; don't brag about it on the radio.",
+      "source": "TCF Almanac, Lowcountry spread, annotated with coffee ring"
+    },
+    {
+      "id": "FN-1.3",
+      "number": "1.3",
+      "title": "On Bargainers",
+      "behavior": "offers paths, not miracles.",
+      "constraint": "cannot lie, but truths arrive pre‑broken.",
+      "cost": "time, obsession, naming rights.",
+      "observation": "stories about them are not evidence; stories <em>are</em> how they feed.",
+      "source": "TCF Almanac, Crossroads entry, underlined three times"
+    }
+  ]
+}
