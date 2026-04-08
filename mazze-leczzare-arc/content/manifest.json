@@ -1,0 +1,22 @@
+{
+  "title": "Go South for Cunning",
+  "author": "Mazze LeCzzare",
+  "stage": "ARC — Early Reader Preview",
+  "chapters": [
+    {
+      "id": "invocation",
+      "title": "Invocation",
+      "navLabel": "Invocation",
+      "status": "arc-draft"
+    },
+    {
+      "id": "ch01-waystation",
+      "title": "The Waystation",
+      "navLabel": "I · Waystation",
+      "number": 1,
+      "status": "arc-draft"
+    }
+  ],
+  "art": true,
+  "polls": true
+}
