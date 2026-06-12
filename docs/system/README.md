@@ -31,3 +31,5 @@ The shell also includes the following accent token:
 - `bundle-manifest.json` — portable bundle manifest.
 - `assets/bundle.css` — shared shell and theme system.
 - `assets/thumbs/` — embedded reference thumbnails.
+- 'space-ops.html' — Space operations codex (query patterns, engines, ethics).
+- 'space-ops.md' — raw notes backing the Space Ops codex.
