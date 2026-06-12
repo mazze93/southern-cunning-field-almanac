@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="embers">
+<head>
+  <meta charset="UTF-8">
+  <title>Space Ops — Go South for Cunning / Southern Cunning Field Almanac</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root {
+      --color-bg: #0f0d0b;
+      --color-accent: #c6a06a;
+      --color-accent-strong: #d8b37a;
+      --color-haint-blue: #c5dbdc;
+      --color-success: #889b72;
+      --color-warning: #b56d4f;
+
+      --ink: #e8dfc8;
+      --muted: #a79a7a;
+      --dim: #7b6f57;
+      --border-soft: rgba(198,160,106,0.35);
+      --border-hard: rgba(216,179,122,0.7);
+      --panel-bg: rgba(12,10,8,0.95);
+      --panel-soft: rgba(27,23,19,0.96);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 20% 0%, rgba(136,155,114,0.22) 0, transparent 55%),
+                  radial-gradient(circle at 80% 100%, rgba(181,109,79,0.26) 0, transparent 60%),
+                  #050403;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Spectral", Georgia, serif;
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 40px 20px 80px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+      z-index: -1;
+    }
+
+    .frame {
+      max-width: 900px;
+      margin: 0 auto;
+      background: radial-gradient(circle at top, rgba(216,179,122,0.12) 0, transparent 52%),
+                  var(--panel-bg);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 28px 80px rgba(0,0,0,0.9);
+      position: relative;
+      padding: 32px 32px 40px;
+    }
+
+    .frame::before,
+    .frame::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(198,160,106,0.22);
+      pointer-events: none;
+    }
+    .frame::after {
+      inset: 18px;
+      border: 1px solid rgba(197,219,220,0.12);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: "Cinzel", "Times New Roman", serif;
+      font-size: 24px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-accent-strong);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-family: "IM Fell English", Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--dim);
+      margin-bottom: 18px;
+    }
+
+    .bedrock {
+      font-family: "IM Fell English", Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--ink);
+      padding: 12px 16px;
+      border-left: 3px solid var(--color-accent);
+      background: linear-gradient(90deg, rgba(15,13,11,0.9), rgba(24,20,16,0.9));
+      margin-top: 6px;
+    }
+    .bedrock-label {
+      font-family: "Cinzel", serif;
+      font-size: 9px;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    main { position: relative; z-index: 1; }
+
+    section {
+      margin-top: 26px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(198,160,106,0.18);
+    }
+
+    h2 {
+      font-family: "Cinzel", serif;
+      font-size: 14px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-accent-strong);
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 0.9em;
+      color: var(--ink);
+    }
+
+    .muted { color: var(--muted); }
+
+    ul {
+      list-style: none;
+      margin: 0 0 0.8em 0;
+      padding: 0;
+    }
+
+    li {
+      padding-left: 1.1em;
+      position: relative;
+      margin-bottom: 0.4em;
+    }
+
+    li::before {
+      content: "✶";
+      position: absolute;
+      left: 0;
+      top: 0.1em;
+      font-size: 9px;
+      color: var(--color-accent);
+    }
+
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 13px;
+      background: rgba(5,4,3,0.85);
+      padding: 0 4px;
+      border-radius: 3px;
+      border: 1px solid rgba(198,160,106,0.3);
+    }
+
+    .panel {
+      background: var(--panel-soft);
+      border: 1px solid rgba(198,160,106,0.35);
+      margin: 14px 0 16px;
+      padding: 14px 14px 12px;
+      font-size: 14px;
+    }
+
+    .panel-label {
+      font-family: "Cinzel", serif;
+      font-size: 9px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .panel pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .panel-compact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(197,219,220,0.4);
+      font-size: 11px;
+      color: var(--color-haint-blue);
+      margin-right: 4px;
+    }
+
+    .pill-warning {
+      border-color: rgba(181,109,79,0.6);
+      color: var(--color-warning);
+    }
+
+    .op-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .FooterNote {
+      margin-top: 26px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 24px 12px 60px; }
+      .frame { padding: 22px 18px 28px; }
+      .frame::before { inset: 8px; }
+      .frame::after { inset: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header>
+      <div class="eyebrow">Space Ops · Internal Codex</div>
+      <h1>Go South for Cunning</h1>
+      <div class="subtitle">Space operations for novel + Southern Cunning Field Almanac</div>
+      <div class="bedrock">
+        <span class="bedrock-label">Bedrock</span>
+        The work is only worth doing if it keeps a door open for everybody it has gathered.
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>What this page is</h2>
+        <p>
+          This is the operating manual for work that touches both the novel
+          <em>Go South for Cunning</em> and <em>The Southern Cunning Field Almanac</em>.
+        </p>
+        <p class="muted">
+          It captures the rules, engines, and query patterns the project has converged on,
+          so humans and models stay aligned with the existing codex and ethics.
+        </p>
+      </section>
+
+      <section>
+        <h2>Operating rules</h2>
+        <p>Use these constraints for any new scene, field note, or mechanic.</p>
+        <ul>
+          <li>Treat folklore as historical, ecological, and cultural evidence, not generic “spooky vibes.”</li>
+          <li>Track provenance explicitly: Tier 1 primary (WPA/LOC, Hurston, GWP), Tier 2 scholarly synthesis, Tier 3 regional fieldwork/composite/invented.</li>
+          <li>Gullah Geechee material is present‑tense culture, not aesthetic. Use only within the Almanac’s archival framing.</li>
+          <li>When novel and Almanac overlap: Almanac governs world rules; the novel governs character ethics.</li>
+          <li>Prefer extraction over invention: pull rules and rituals from Almanac language whenever possible.</li>
+          <li>Stress‑test against the bedrock: does this keep the door open for everybody it has gathered, or convert a shared door into a private instrument?</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Stratigraphic Crossroads engine</h2>
+        <p>
+          Use the Stratigraphic Crossroads when analyzing or drafting chapters.
+          It is a moral instrumentation layer, not a plot outline.
+        </p>
+
+        <div class="panel">
+          <div class="panel-label">Chapter analysis template</div>
+          <pre>### Stratigraphic 
