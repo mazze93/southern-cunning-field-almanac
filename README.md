@@ -57,6 +57,7 @@ The `docs/system/` folder is the portable handoff and system-memory layer for th
 | [`gosouth-implementation-spec.html`](docs/system/gosouth-implementation-spec.html) | Route contract, tokens, required outputs |
 | [`codex-palette-analysis.json`](docs/system/codex-palette-analysis.json) | Visual-reference-derived palette |
 | [`consistency-review.md`](docs/system/consistency-review.md) | Final QA / context-signal notes |
+| [`space-ops.html`](docs/system/space-ops.html) | Project operating manual and high-signal query patterns |
 
 ---
 ### How to query this project
