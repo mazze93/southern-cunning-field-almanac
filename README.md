@@ -59,6 +59,25 @@ The `docs/system/` folder is the portable handoff and system-memory layer for th
 | [`consistency-review.md`](docs/system/consistency-review.md) | Final QA / context-signal notes |
 
 ---
+### How to query this project
+
+When you use an LLM or open issues for this repo, treat it as a single system with two surfaces: the novel (Go South for Cunning) and the Southern Cunning Field Almanac.
+
+Use these patterns to stay on‑rails:
+
+- **For chapters (novel):**  
+  “Run Ch. [N] through the Stratigraphic Crossroads. Name four pressures (two cresting, two deferred) and tell me if the bedrock holds.”
+
+- **For Almanac entries / TTRPG rules:**  
+  “Extract the ritual mechanics for [region] / [entry] into table‑ready format: Concept → When it happens → What players do → Cost → Failure mode → Provenance tier.”
+
+- **For ethics / provenance:**  
+  “Check this scene or field note for extraction or commodification. Flag any uses of Gullah Geechee or conjure that violate the Ethics of use section.”
+
+- **For revision stress tests:**  
+  “Does this change keep the door open for everybody it has gathered, or does it turn a shared door into a private weapon?”
+
+These prompts assume the codex in `docs/system/` as source of truth and treat folklore as historical and ecological evidence, not decorative horror.
 
 ## Design system
 
