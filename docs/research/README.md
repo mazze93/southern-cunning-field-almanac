@@ -6,6 +6,7 @@ Research sources for the Almanac, kept with their provenance.
 |---|---|
 | [`sources/almanac-research-report_received-2026-11-28.md`](sources/almanac-research-report_received-2026-11-28.md) | The research report exactly as received on 2026-11-28, byte for byte. SHA-256 `1cbb46a543318171d58df6d4a1ac7a7bcf548a24753544b3a09157420dc82826`. Still carries the research tool's citation, entity and image-placeholder markers. Do not edit; it is the record. |
 | [`almanac-research-report_v1.0.0.md`](almanac-research-report_v1.0.0.md) | The same report with that tool residue stripped mechanically. Frontmatter lists every change and keeps the author/year notes the entity tags held. Prose, grid cells and ritual text are unchanged. |
+| [`almanac-research-report_v1.0.0.rendered.html`](almanac-research-report_v1.0.0.rendered.html) | v1.0.0 rendered as one self-contained HTML page in the design of plate GSC-001 (cover art): soot ground, engraved gold caps, rust failure rings, dusty-blue foliage. Generated, not hand-edited; text verified identical to v1.0.0 word for word. |
 
 ## Rules for this folder
 
@@ -20,3 +21,18 @@ Research sources for the Almanac, kept with their provenance.
 ## Tools
 
 `tools/strip_research_residue.py` and `tools/verify_residue_only.py` are the scripts that produced and checked v1.0.0. They can be run the same way on the root design doc if you choose to clean it.
+
+
+### Rendering
+
+`tools/render/` builds the HTML page. Run from that folder:
+
+```sh
+python3 -I contrast.py                     # token contrast audit, exits 1 on any failure
+python3 -I build_report_html.py ../../almanac-research-report_v1.0.0.md ../../almanac-research-report_vX.Y.Z.rendered.html
+python3 -I verify_render_text.py ../../almanac-research-report_v1.0.0.md ../../almanac-research-report_vX.Y.Z.rendered.html
+```
+
+- `report.css` holds the token block (colors sampled from the plate, then lifted to pass WCAG AA) and all styles.
+- `build_report_html.py` refuses to build if any token pair fails contrast, and refuses to overwrite an existing rendered file.
+- `verify_render_text.py` compares every word of the Markdown body with the page text and exits 1 on any difference.

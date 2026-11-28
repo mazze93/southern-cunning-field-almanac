@@ -1,0 +1,352 @@
+/* ==========================================================================
+   Southern Cunning Field Almanac, rendered research report
+   Design system carried forward from plate GSC-001 (cover art, Series I Plate I)
+   Layout: an archival plate unbound into a folio. Double gold frames, a
+   marginal index rail on wide screens, one stacked column on phones.
+   ========================================================================== */
+
+/* ── Tokens ─────────────────────────────────────────────────────────────────
+   Every text color is checked by contrast.py against every ground it sits on
+   and the build fails below threshold. No opacity or rgba() alpha on text
+   (ACCESSIBILITY-RULES-TCF, anti-patterns 1 and 2).
+   Values sampled from the plate PNG, then lifted in lightness (same hue)
+   until they pass: the plate's own inks are too dim to carry small text.
+   ──────────────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark; /* single committed look: the plate is a night plate */
+
+  /* Grounds: the plate's soot black, warm-biased (sampled #080808..#101008) */
+  --ground: #0c0b09;       /* page */
+  --panel: #15130f;        /* boxed panels, spread cards */
+  --cell: #1a1813;         /* grid cells, table rows */
+
+  /* Ink: body text. Matches the TCF system's --parchment */
+  --parchment: #e8dfc8;    /* body prose, 14.8:1 on ground */
+  --dim: #c4b898;          /* secondary prose, 10.0:1 on ground */
+  --muted: #a3967b;        /* smallest metadata floor, 6.1:1 on cell */
+
+  /* Gold: the engraved title caps and frame rules (sampled #aa8652..#af8f6d) */
+  --gold: #c9a66b;         /* headings, small-caps labels, 7.7:1 on cell */
+  --gold-bright: #d8b97e;  /* display title */
+  --gold-rule: #8c7448;    /* frame and table rules, ≥3.9:1 on every ground */
+
+  /* Rust: failure-mode rings and roots (sampled #864d3a..#a5643e) */
+  --rust-text: #d27552;    /* rust used as text, 5.4:1 on cell */
+  --rust-deco: #9a5137;    /* rings and root lines only, never text */
+
+  /* Dusty blue: the plate's moss and leaf foliage (sampled #4c5a5f..#646d7c) */
+  --blue-text: #9db2c2;    /* blue used as text and focus ring, 8.1:1 on cell */
+  --blue-deco: #6a7d89;    /* leaves, sprigs, grid index rules; never text */
+
+  /* Type */
+  --font-display: "Cinzel", "Trajan Pro", "Times New Roman", serif;     /* engraved caps */
+  --font-body: "Spectral", "Iowan Old Style", Georgia, serif;           /* reading text */
+  --font-note: "IM Fell English", "Hoefler Text", Georgia, serif;       /* marginalia */
+
+  --step--1: 0.875rem;   /* 14px: smallest size anywhere on the page */
+  --step-0: 1.0625rem;   /* 17px body */
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: 2.1rem;
+  --step-4: clamp(2.4rem, 7vw, 4.4rem);
+
+  --measure: 68ch;
+  --frame: 3px double var(--gold-rule);
+  --hair: 1px solid var(--gold-rule);
+  --gap: 1.25rem;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  padding-block: 1.5rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--blue-text); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--parchment); }
+:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 3px; }
+strong { color: var(--parchment); font-weight: 600; }
+em { font-style: italic; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 20; /* z 20: above everything, only while focused */
+  background: var(--panel); color: var(--gold); padding: 0.5rem 1rem; border: var(--hair);
+}
+.skip:focus { top: 1rem; }
+
+/* ── Plate frame ──────────────────────────────────────────────────────── */
+.plate {
+  max-width: 78rem; margin: 0 auto;
+  border: var(--frame); padding: clamp(0.75rem, 2.5vw, 2rem);
+  position: relative;
+}
+.plate::before { /* inner rule of the plate's double frame; decorative */
+  content: ""; position: absolute; inset: 6px; border: 1px solid var(--gold-rule);
+  pointer-events: none; z-index: 0; /* z 0: behind content, content is z auto */
+}
+.plate > * { position: relative; }
+
+/* ── Masthead ─────────────────────────────────────────────────────────── */
+.masthead { display: grid; gap: 1rem; text-align: center; padding-block: 1rem 2rem; }
+.masthead-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.stamp {
+  border: var(--frame); padding: 0.5rem 0.9rem; min-width: 0;
+  font-family: var(--font-display); font-size: var(--step--1);
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+  line-height: 1.5; text-align: center;
+}
+.stamp b { display: block; font-weight: 600; color: var(--gold-bright); }
+.masthead .star { width: 2.5rem; height: 2.5rem; margin: 0 auto; color: var(--gold); }
+.masthead h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 500;
+  font-size: var(--step-4); line-height: 1.05; letter-spacing: 0.08em;
+  color: var(--gold-bright); text-transform: uppercase; text-wrap: balance;
+}
+.masthead .the { display: block; font-size: 0.45em; letter-spacing: 0.3em; }
+.masthead .sub {
+  margin: 0; font-family: var(--font-display); font-size: var(--step-1);
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+}
+.masthead .sub::before, .masthead .sub::after {
+  content: ""; height: 1px; width: min(4rem, 12vw); background: var(--gold-rule);
+}
+.sprig-pair { display: flex; justify-content: center; gap: 1rem; color: var(--blue-deco); }
+.sprig-pair svg { width: 5rem; height: 2rem; }
+.sprig-pair svg:last-child { transform: scaleX(-1); }
+
+/* ── Folio layout: marginal index + reading column ────────────────────── */
+.folio { display: grid; gap: 2rem; }
+@media (min-width: 64rem) {
+  .folio { grid-template-columns: 15rem minmax(0, 1fr); align-items: start; }
+  .index-rail { position: sticky; top: calc(1rem + env(safe-area-inset-top, 0px)); }
+}
+.index-rail {
+  border: var(--frame); background: var(--panel); padding: 1rem 1.1rem;
+  max-height: calc(100vh - 2rem); overflow-y: auto;
+}
+.index-rail h2 {
+  margin: 0 0 0.75rem; font-family: var(--font-display); font-size: var(--step--1);
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600;
+}
+.index-rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.index-rail ol ol { padding-left: 1rem; margin-top: 0.35rem; border-left: 1px solid var(--blue-deco); }
+.index-rail a {
+  display: block; text-decoration: none; color: var(--dim);
+  font-size: var(--step--1); line-height: 1.4; padding: 0.15rem 0;
+}
+.index-rail > ol > li > a {
+  font-family: var(--font-display); color: var(--gold); letter-spacing: 0.06em;
+}
+.index-rail a:hover { color: var(--blue-text); }
+.index-rail .num { color: var(--blue-text); font-variant-numeric: tabular-nums; margin-right: 0.4em; }
+
+main { min-width: 0; }
+
+/* ── Headings ─────────────────────────────────────────────────────────── */
+main h2, main h3, main h4, main h5, main h6 {
+  font-family: var(--font-display); color: var(--gold); font-weight: 500;
+  text-wrap: balance; scroll-margin-top: 1.5rem;
+}
+main h2 {
+  font-size: var(--step-3); letter-spacing: 0.08em; text-transform: uppercase;
+  margin: 3.5rem 0 1.25rem; padding-bottom: 0.6rem; border-bottom: var(--frame);
+  display: flex; gap: 0.75rem; align-items: baseline;
+}
+main h2:first-child { margin-top: 0.5rem; }
+main h2 .num { color: var(--blue-text); font-size: 0.6em; letter-spacing: 0.1em; }
+main h3 {
+  font-size: var(--step-2); letter-spacing: 0.06em; margin: 2.5rem 0 1rem;
+}
+main h4 {
+  font-size: var(--step-1); letter-spacing: 0.16em; text-transform: uppercase;
+  margin: 2.25rem 0 1rem; color: var(--gold);
+  display: flex; align-items: center; gap: 0.75rem;
+}
+main h4::after { content: ""; flex: 1; height: 1px; background: var(--gold-rule); }
+main h5 { font-size: var(--step-1); margin: 0 0 0.75rem; letter-spacing: 0.04em; color: var(--gold-bright); }
+main h6 {
+  font-size: var(--step--1); letter-spacing: 0.18em; text-transform: uppercase;
+  margin: 0 0 0.5rem; color: var(--rust-text); font-weight: 600;
+}
+
+/* ── Prose ────────────────────────────────────────────────────────────── */
+main p, main ul, main ol, main dl { max-width: var(--measure); }
+main p { margin: 0 0 1rem; }
+main ul { padding-left: 1.25rem; margin: 0 0 1.25rem; }
+main li { margin: 0.3rem 0; }
+main li::marker { color: var(--blue-text); }
+.lede::first-letter {
+  float: left; font-family: var(--font-display); font-size: 3.6em; line-height: 0.85;
+  padding: 0.08em 0.12em 0 0; color: var(--gold-bright);
+}
+.kicker {
+  font-family: var(--font-display); font-size: var(--step--1); letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold); margin: 1.5rem 0 0.5rem;
+}
+.kicker strong { color: inherit; font-weight: 600; }
+
+/* ── Ornament divider: blue sprigs on a gold rule ─────────────────────── */
+.ornament {
+  display: flex; align-items: center; gap: 0.75rem; margin: 3rem auto 0;
+  max-width: 28rem; color: var(--blue-deco);
+}
+.ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: var(--gold-rule); }
+.ornament svg { width: 4.5rem; height: 1.75rem; flex: none; }
+
+/* ── Source chain: tier groups on a vertical gold line (plate right rail) ── */
+.chain { position: relative; padding-left: 2rem; margin: 1.5rem 0 2rem; max-width: var(--measure); }
+.chain::before {
+  content: ""; position: absolute; left: 0.45rem; top: 0.6rem; bottom: 0.6rem;
+  width: 1px; background: var(--gold-rule);
+}
+.chain .kicker { position: relative; margin-top: 1.75rem; }
+.chain .kicker:first-child { margin-top: 0; }
+.chain .kicker::before { /* node ring on the chain line */
+  content: ""; position: absolute; left: -1.95rem; top: 0.2em;
+  width: 0.8rem; height: 0.8rem; border-radius: 50%;
+  border: 2px solid var(--gold); background: var(--ground);
+}
+
+/* ── Labelled cards: spreads and entities ─────────────────────────────── */
+.spread, .entity {
+  border: var(--frame); background: var(--panel); padding: 1.25rem clamp(1rem, 2.5vw, 1.75rem);
+  margin: 0 0 1.5rem; max-width: 56rem;
+}
+.entity h4 {
+  font-size: var(--step-1); letter-spacing: 0.04em; text-transform: none;
+  color: var(--gold-bright); margin: 0 0 0.75rem; display: block;
+}
+.entity h4::after { content: none; }
+.spread .cell { border-top: 1px solid var(--gold-rule); margin-top: 1.25rem; padding-top: 1.1rem; }
+.fields { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.45rem 1rem; margin: 0; max-width: none; }
+.fields dt {
+  font-family: var(--font-display); font-size: var(--step--1); letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--gold); padding-top: 0.2em; font-weight: 600;
+}
+.fields dt.k-cost, .fields dt.k-countermeasures, .fields dt.k-failure-mode { color: var(--rust-text); }
+.fields dt.k-resonances, .fields dt.k-icon { color: var(--blue-text); }
+.fields dd { margin: 0; }
+@media (max-width: 40rem) {
+  .fields { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .fields dd { margin-bottom: 0.6rem; }
+}
+
+/* ── Tables: frame, reflow to cards on phones ─────────────────────────── */
+.table-wrap { overflow-x: auto; margin: 1.5rem 0 2rem; border: var(--frame); background: var(--panel); }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.45; }
+caption {
+  caption-side: top; text-align: left; padding: 0.75rem 1rem;
+  font-family: var(--font-display); font-size: var(--step--1); letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold); border-bottom: var(--hair);
+}
+th, td { padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; border: 1px solid var(--gold-rule); }
+thead th {
+  font-family: var(--font-display); font-size: var(--step--1); letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--gold); font-weight: 600; background: var(--ground);
+}
+tbody th { font-family: var(--font-display); color: var(--gold-bright); font-weight: 500; background: var(--ground); }
+tbody td { background: var(--cell); }
+
+/* The 7×7 grid, styled after the plate's numbered grid */
+.grid-figure { margin: 1.5rem 0 2rem; }
+.grid-figure .compass { width: 2.25rem; height: 2.25rem; color: var(--gold); display: block; margin: 0 auto 0.5rem; }
+.grid td { position: relative; padding-top: 1.55rem; min-width: 7.5rem; }
+.grid .idx { /* plate cell number 1–49; decorative wayfinding */
+  position: absolute; top: 0.3rem; left: 0.5rem;
+  font-family: var(--font-display); font-size: var(--step--1); line-height: 1;
+  color: var(--blue-text); font-variant-numeric: tabular-nums;
+}
+.grid td.center .idx { color: var(--rust-text); } /* cell 25 is rust on the plate */
+.grid td.center { box-shadow: inset 0 0 0 1px var(--rust-deco); }
+
+@media (max-width: 48rem) {
+  .reflow thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .reflow, .reflow tbody, .reflow tr, .reflow th, .reflow td { display: block; width: 100%; }
+  .reflow tr { border-bottom: var(--frame); }
+  .reflow tbody th { border: 0; border-bottom: var(--hair); padding: 0.75rem 1rem; font-size: var(--step-1); }
+  .reflow td { border: 0; border-bottom: 1px solid var(--gold-rule); padding: 0.6rem 1rem 0.6rem; min-width: 0; }
+  .reflow td::before { /* column name; thead is kept for screen readers */
+    content: attr(data-col); display: block;
+    font-family: var(--font-display); font-size: var(--step--1); letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .grid td { padding-top: 0.6rem; padding-left: 3rem; }
+  .grid .idx { top: 0.75rem; left: 1rem; }
+}
+
+/* ── Core mechanic: four boxed panels (plate's Witness / Challenger / Keeper row) ── */
+.panels {
+  list-style: none; padding: 0; margin: 1rem 0 2rem; max-width: none;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  border: var(--frame);
+}
+.panels li { margin: 0; padding: 1rem 1.1rem; border: 1px solid var(--gold-rule); background: var(--panel); min-width: 0; }
+.panels li > strong:first-child {
+  display: block; font-family: var(--font-display); font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold-bright); font-size: var(--step-0); margin-bottom: 0.35rem;
+}
+
+/* ── Failure modes: rust rings (plate's left rail) ────────────────────── */
+.failures { list-style: none; padding: 0; counter-reset: fm; display: grid; gap: 1rem; margin: 1rem 0 2rem; }
+.failures li {
+  counter-increment: fm; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem;
+  align-items: start; margin: 0;
+}
+.failures li::before {
+  content: counter(fm); width: 3rem; height: 3rem; border-radius: 50%;
+  border: 2px solid var(--rust-deco); box-shadow: 0 0 0 4px var(--ground), 0 0 0 5px var(--rust-deco);
+  display: grid; place-items: center; font-family: var(--font-display);
+  color: var(--rust-text); font-size: var(--step-1);
+}
+.failures li strong:first-child { color: var(--rust-text); }
+
+/* ── Diagrams rendered as ledgers ─────────────────────────────────────── */
+.relations { display: grid; gap: 0.5rem; padding: 0; list-style: none; margin: 1rem 0; max-width: none; }
+.relations li { margin: 0; display: grid; grid-template-columns: minmax(0, 13rem) 1.5rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline;
+  border-bottom: 1px solid var(--gold-rule); padding-bottom: 0.5rem; }
+.relations .from { font-family: var(--font-display); color: var(--gold); letter-spacing: 0.04em; }
+.relations .arrow { color: var(--blue-text); text-align: center; }
+.relations .to { color: var(--parchment); }
+@media (max-width: 40rem) { .relations li { grid-template-columns: minmax(0, 1fr); gap: 0; } .relations .arrow { text-align: left; } }
+
+.calendar { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0; border: var(--frame); max-width: none;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.calendar li { margin: 0; padding: 0.9rem 1rem; border: 1px solid var(--gold-rule); background: var(--panel); }
+.calendar .when { display: block; font-family: var(--font-display); color: var(--gold); letter-spacing: 0.08em; font-size: var(--step--1); text-transform: uppercase; font-weight: 600; margin-bottom: 0.3rem; }
+.calendar .what { color: var(--dim); }
+.calendar .colon { display: none; }
+
+figure.diagram { margin: 1.5rem 0 2rem; border: var(--frame); background: var(--panel); padding: 1rem 1.25rem; }
+figure.diagram figcaption { font-family: var(--font-display); font-size: var(--step--1); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+details.source { margin-top: 1rem; }
+details.source summary { cursor: pointer; color: var(--blue-text); font-size: var(--step--1); font-family: var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; }
+details.source pre { overflow-x: auto; background: var(--ground); border: var(--hair); padding: 0.75rem; font-size: var(--step--1); color: var(--dim); line-height: 1.5; }
+
+/* ── Colophon: the plate's bottom footnote strip ──────────────────────── */
+.colophon { margin-top: 4rem; border-top: var(--frame); padding-top: 1.5rem; }
+.colophon h2 { font-family: var(--font-display); font-size: var(--step-1); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin: 0 0 1rem; font-weight: 500; }
+.strip { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); border: var(--hair); }
+.strip li { margin: 0; padding: 0.6rem 0.8rem; border: 1px solid var(--gold-rule); font-family: var(--font-note); font-size: var(--step--1); color: var(--dim); line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
+.strip .k { display: block; font-family: var(--font-display); color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; font-style: normal; }
+.colophon p, .colophon li.note { font-family: var(--font-note); color: var(--dim); }
+.colophon ol { padding-left: 1.5rem; max-width: var(--measure); }
+.colophon ol li::marker { color: var(--blue-text); }
+.roots { display: block; width: 100%; height: 3.5rem; color: var(--rust-deco); margin-top: 2rem; }
