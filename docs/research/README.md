@@ -16,3 +16,7 @@ Research sources for the Almanac, kept with their provenance.
 ## Relation to the main design document
 
 `southern-cunning-field-almanac.md` at the repo root (last changed 2026-06-12) is this same report plus an opening framing paragraph and the "Ethics of Use" section, with extra blank lines. It still carries the same tool residue. It has not been changed here.
+
+## Tools
+
+`tools/strip_research_residue.py` and `tools/verify_residue_only.py` are the scripts that produced and checked v1.0.0. They can be run the same way on the root design doc if you choose to clean it.
