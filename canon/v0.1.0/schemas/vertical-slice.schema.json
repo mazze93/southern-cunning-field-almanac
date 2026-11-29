@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/vertical-slice.schema.json",
+  "title": "Transmedia Vertical Slice",
+  "type": "object",
+  "required": [
+    "id",
+    "core_event",
+    "manifestations",
+    "provenance"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "core_event": {
+      "type": "string"
+    },
+    "shared_pressure": {
+      "type": "string"
+    },
+    "manifestations": {
+      "type": "object",
+      "required": [
+        "novel",
+        "field_note",
+        "almanac",
+        "ttrpg",
+        "arc"
+      ],
+      "properties": {
+        "novel": {
+          "type": "object"
+        },
+        "field_note": {
+          "type": "object"
+        },
+        "almanac": {
+          "type": "object"
+        },
+        "ttrpg": {
+          "type": "object"
+        },
+        "arc": {
+          "type": "object"
+        }
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "$ref": "source-claim.schema.json"
+      }
+    },
+    "distortions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decisions_required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}
