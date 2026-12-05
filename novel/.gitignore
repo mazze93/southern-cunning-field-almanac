@@ -1,0 +1,5 @@
+# The Scrivener project is generated from chapters/ by tools/build_scrivener.py.
+# Keep it out of git: the Markdown is the record.
+build/
+*.scriv/
+*.scriv.zip
