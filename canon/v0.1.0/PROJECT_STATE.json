@@ -1,0 +1,96 @@
+{
+  "project": {
+    "id": "the-devil-had-a-wife",
+    "title": "The Devil Had a Wife",
+    "version": "0.1.0",
+    "updated": "2026-07-09"
+  },
+  "status_model": [
+    "verified",
+    "reported",
+    "provisional",
+    "superseded",
+    "open"
+  ],
+  "claims": [
+    {
+      "id": "novel.chapter-04.status",
+      "property": "go-south-for-cunning",
+      "claim": "Chapter Four — The South Branch is complete.",
+      "status": "reported",
+      "source": "session-handoff.html",
+      "artifact_required": "standalone Chapter Four prose draft",
+      "notes": "Do not treat as production-ready until the draft is located."
+    },
+    {
+      "id": "novel.chapter-05.opening",
+      "property": "go-south-for-cunning",
+      "claim": "Chapter Five opens inside Eulah's house.",
+      "status": "reported",
+      "source": "session-handoff.html"
+    },
+    {
+      "id": "almanac.word-count.current",
+      "property": "southern-cunning-field-almanac",
+      "claim": "The accessible markdown contains 6,113 words.",
+      "status": "reported",
+      "source": "collaborator dossier"
+    },
+    {
+      "id": "almanac.word-count.legacy",
+      "property": "southern-cunning-field-almanac",
+      "claim": "A prior scope figure described the Almanac as approximately 52,000 words.",
+      "status": "open",
+      "source": "remembered project context",
+      "conflicts_with": [
+        "almanac.word-count.current"
+      ]
+    },
+    {
+      "id": "ttrpg.player-count",
+      "property": "how-to-steal-the-moon",
+      "claim": "Supported player count.",
+      "status": "open",
+      "options": [
+        "2–4",
+        "2–5"
+      ],
+      "source": "conflicting rulebook and box-cover summaries"
+    },
+    {
+      "id": "ttrpg.card-types",
+      "property": "how-to-steal-the-moon",
+      "claim": "The physical set contains 66 cards across the final card taxonomy.",
+      "status": "open",
+      "notes": "Six types are named where prior text says five."
+    },
+    {
+      "id": "platform.arc.architecture",
+      "property": "arc-reader",
+      "claim": "ARC reader uses vanilla HTML/CSS/JS with no build step and JSON-driven content.",
+      "status": "reported",
+      "source": "CLAUDE.md and collaborator dossier"
+    },
+    {
+      "id": "design.field-note-contract",
+      "property": "shared",
+      "claim": "Field Notes must include symbol, behavior/mechanic, cost/warning, and source provenance.",
+      "status": "reported",
+      "source": "design system documentation"
+    },
+    {
+      "id": "ethics.archive-complicity",
+      "property": "shared",
+      "claim": "Documentation participates in the harm it describes.",
+      "status": "reported",
+      "source": "CLAUDE.md and collaborator dossier"
+    }
+  ],
+  "missing_artifacts": [
+    "PROJECT_CANON.md original or prior version",
+    "standalone Chapter Four draft",
+    "TTRPG rulebook source",
+    "TTRPG physical component specification",
+    "current private Almanac repository export"
+  ]
+}

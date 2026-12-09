@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/field-note.schema.json",
+  "title": "Field Note",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "symbol",
+    "cost_warning",
+    "sources"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "register": {
+      "type": "string",
+      "enum": [
+        "typographic",
+        "illustrated"
+      ]
+    },
+    "symbol": {
+      "type": "string"
+    },
+    "behavior": {
+      "type": "string"
+    },
+    "mechanic": {
+      "type": "string"
+    },
+    "ritual": {
+      "type": "string"
+    },
+    "threshold": {
+      "type": "string"
+    },
+    "exchange": {
+      "type": "string"
+    },
+    "protection": {
+      "type": "string"
+    },
+    "cost_warning": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "citation"
+        ],
+        "properties": {
+          "citation": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "direct",
+              "secondary",
+              "oral",
+              "fictional",
+              "uncertain"
+            ]
+          }
+        }
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mutation_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

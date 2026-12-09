@@ -1,0 +1,779 @@
+{
+  "project": {
+    "id": "the-devil-had-a-wife",
+    "title": "The Devil Had a Wife",
+    "version": "0.2.2",
+    "updated": "2026-11-28",
+    "supersedes_version": "0.2.1",
+    "previous_file": "canon/v0.2.1/PROJECT_STATE_v0.2.1.json"
+  },
+  "provenance": {
+    "prepared_by": "Claude (thread session), on Mazze's instruction 2026-11-28 19:07 UTC 'Do the v0.2.0 update'",
+    "method": "Each v0.1.0 claim kept under its id and re-checked against the files listed in CHANGELOG_v0.2.0.md. Status changed only where a direct artifact supports it; no open item resolved. Images were looked at directly.",
+    "source_paths": "'project-files:' = Mazze's project folder go-south-for-cunning/sources/ (hashes in CHANGELOG_v0.2.0.md); 'repo@605b9f5:' = this repository at main 605b9f5.",
+    "status_fields": "previous_status and evidence are additions in v0.2.0; source-claim.schema.json allows extra properties.",
+    "v0.2.1": "2026-11-28: adds the Invocation–Chapter Three drafts from Mazze's older Claude project (he said 'Chapter drafts should be in the Claude project', 2026-11-28 19:19 UTC). Only the claims those drafts bear on changed.",
+    "v0.2.2": "2026-11-28: Mazze, 19:23 UTC, 'Remember faulkneresque'. The Stratigraphic Crossroads Framework is kept as a live instrument; the v0.2.0 conflict framing is withdrawn and replaced by an open mapping question."
+  },
+  "status_model": [
+    "verified",
+    "reported",
+    "provisional",
+    "superseded",
+    "open"
+  ],
+  "claims": [
+    {
+      "id": "novel.chapter-04.status",
+      "property": "go-south-for-cunning",
+      "claim": "Chapter Four — The South Branch is complete.",
+      "status": "verified",
+      "previous_status": "reported",
+      "source": "project-files:go-south-for-cunning/sources/ch04-the-south-branch-draft-v1.0.0.md; project-files:go-south-for-cunning/sources/ch04-the-south-branch-draft-v1.1.0.md",
+      "source_location": "whole file, both versions: Field Note 4.1 through Satina's three knocks at Eulah's door; Field Notes 4.1, 4.2, 4.3",
+      "last_verified": "2026-11-28",
+      "conflicts_with": [
+        "novel.chapter-04.handoff-summary"
+      ],
+      "notes": "Verified only in the narrow sense the v0.1.0 claim asked for: a standalone, complete Chapter Four prose draft now exists (two of them: v1.0.0 2,706 words, v1.1.0 2,222 words by wc -w). Which draft is canon is open (novel.chapter-04.canonical-draft). The drafts tell different events from the May handoff's Chapter Four summary (novel.chapter-04.handoff-summary)."
+    },
+    {
+      "id": "novel.chapter-05.opening",
+      "property": "go-south-for-cunning",
+      "claim": "Chapter Five opens inside Eulah's house.",
+      "status": "reported",
+      "previous_status": "reported",
+      "source": "session-handoff.html (received as project-files:go-south-for-cunning/sources/session-handoff_2026-05_received-2026-11-28.html)",
+      "source_location": "handoff §04 Chapter Five; §08 Open Threads; §09 Pace",
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/arc-prototype_ch05-house-that-stayed_received-2026-11-28.html",
+          "location": "page header 'Chapter Five · Eulah's House · Arrival'; first line 'Their coats were already hanging…'",
+          "bearing": "corroborates"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/ch04-the-south-branch-draft-v1.1.0.md",
+          "location": "chapter close: Satina knocks, the door has not opened",
+          "bearing": "consistent"
+        }
+      ],
+      "artifact_required": "Chapter Five prose draft",
+      "notes": "Unchanged status. The only Chapter Five artifact is an ARC mutation study (a reader-behaviour prototype with one scene and Field Note 5.1), not a prose draft, so it corroborates without verifying."
+    },
+    {
+      "id": "almanac.word-count.current",
+      "property": "southern-cunning-field-almanac",
+      "claim": "The accessible markdown contains 6,113 words.",
+      "status": "verified",
+      "previous_status": "reported",
+      "source": "repo@605b9f5:southern-cunning-field-almanac.md",
+      "source_location": "whole file; counted with `wc -w` on main at 605b9f5",
+      "last_verified": "2026-11-28",
+      "notes": "The official repository is public (mazze93/southern-cunning-field-almanac), so this count is now taken from the file itself rather than from the collaborator dossier. wc -w counts whitespace-separated tokens, including markdown symbols and leftover export tokens."
+    },
+    {
+      "id": "almanac.word-count.legacy",
+      "property": "southern-cunning-field-almanac",
+      "claim": "A prior scope figure described the Almanac as approximately 52,000 words.",
+      "status": "open",
+      "previous_status": "open",
+      "source": "remembered project context",
+      "conflicts_with": [
+        "almanac.word-count.current"
+      ],
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/almanac-research-report_received-2026-11-28.md",
+          "location": "whole file, wc -w = 5,719",
+          "bearing": "no-support"
+        },
+        {
+          "source": "repo@605b9f5:southern-cunning-field-almanac.md",
+          "location": "wc -w = 6,113",
+          "bearing": "no-support"
+        }
+      ],
+      "notes": "No file in the project folder or the official repo approaches 52,000 words. The largest Almanac texts found are the repo markdown (6,113) and the research report (5,719 raw). Still no external scope claim should use 52,000."
+    },
+    {
+      "id": "ttrpg.player-count",
+      "property": "how-to-steal-the-moon",
+      "claim": "Supported player count.",
+      "status": "open",
+      "previous_status": "open",
+      "options": [
+        "2–4",
+        "2–5"
+      ],
+      "source": "conflicting rulebook and box-cover summaries",
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/how-to-steal-the-moon.html",
+          "location": "How Play Works › Setup, step 2: 'Seat the coterie. Two to five players.'",
+          "bearing": "supports 2–5"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/how-to-steal-the-moon.pdf",
+          "location": "Setup step 2 (same wording; PDF created 2026-05-06 from iOS)",
+          "bearing": "supports 2–5"
+        }
+      ],
+      "artifact_required": "the box-cover summary that says 2–4",
+      "notes": "The rulebook source, top of the precedence order, says 2–5. The 2–4 source has not been located. Resolving the player count is listed in §11 as Mazze's decision, so this stays open."
+    },
+    {
+      "id": "ttrpg.card-types",
+      "property": "how-to-steal-the-moon",
+      "claim": "The physical set contains 66 cards across the final card taxonomy.",
+      "status": "open",
+      "previous_status": "open",
+      "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/card-system_v1.html; card-system_v2.html",
+      "source_location": "page header 'Complete deck — 66 cards across five types'; filter bar",
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/card-system_v2.html",
+          "location": "filter bar: Relic 24, Threshold 14, Exchange 14, Complication 10, Role 3, Card Back 1",
+          "bearing": "sums to 66 across six named categories"
+        }
+      ],
+      "notes": "The count is stated and adds up (see ttrpg.card-count). The taxonomy question is whether Card Back is a type: the header says five, the filter lists six. Final taxonomy and count are Mazze's decision."
+    },
+    {
+      "id": "platform.arc.architecture",
+      "property": "arc-reader",
+      "claim": "ARC reader uses vanilla HTML/CSS/JS with no build step and JSON-driven content.",
+      "status": "verified",
+      "previous_status": "reported",
+      "source": "repo@605b9f5:mazze-leczzare-arc/",
+      "source_location": "README.md 'Stack'; index.html; assets/js/reader.js l.28 and l.96 fetch content/manifest.json and content/chapters/*.json; 5 CSS and 4 JS modules; workers/poll-worker.js; wrangler.toml",
+      "last_verified": "2026-11-28",
+      "notes": "The code matches the handoff's description (five CSS modules, four JS modules, Worker + KV poll API). This verifies the code as committed, not a live deployment; nothing was fetched from the web."
+    },
+    {
+      "id": "design.field-note-contract",
+      "property": "shared",
+      "claim": "Field Notes must include symbol, behavior/mechanic, cost/warning, and source provenance.",
+      "status": "reported",
+      "previous_status": "reported",
+      "source": "session-handoff.html §02 'Field Note component' (attributed there to 'CLAUDE.md, Design System section') and §09 'Field Notes'",
+      "last_verified": "2026-11-28",
+      "artifact_required": "CLAUDE.md design-system section",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/fn-3-coterie-plates_received-2026-11-28.html",
+          "location": "FN 3.1, 3.2, 3.3: Symbol, Mechanic, Cost, Source",
+          "bearing": "complies"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/ch04-the-south-branch-draft-v1.1.0.md",
+          "location": "FN 4.1–4.3: Symbol, Mechanic, Cost, Observation, annotated source line",
+          "bearing": "complies"
+        },
+        {
+          "source": "repo@605b9f5:mazze-leczzare-arc/content/almanac/field-notes.json",
+          "location": "FN-1.1 (ritual), FN-1.2 (mechanic, warning)",
+          "bearing": "complies"
+        },
+        {
+          "source": "repo@605b9f5:mazze-leczzare-arc/content/almanac/field-notes.json",
+          "location": "FN-1.3 'On Bargainers': behavior, constraint, cost, observation, source; no symbol field",
+          "bearing": "exception"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/arc-prototype_ch05-house-that-stayed_received-2026-11-28.html",
+          "location": "FN 5.1: Symbol, Behavior, Cost, Warning, keeper's marginal correction; no source line in the prototype",
+          "bearing": "exception"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/claude-project-chapters_copied-2026-11-28T1920/ch02theaccommodationdraft_added-2026-04-18.pdf",
+          "location": "FN 2.1–2.4: Symbol, Mechanic, Cost or Constraint, Warning, and a 'TCF Almanac' source line each",
+          "bearing": "complies"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/claude-project-chapters_copied-2026-11-28T1920/GoSouthForCunning_ARC_Preview_added-2026-04-09.pdf",
+          "location": "FN 1.3 On Bargainers: Behavior, Constraint, Cost, Observation, source line; no Symbol (same as the repo's FN-1.3)",
+          "bearing": "exception"
+        }
+      ],
+      "notes": "Still reported: the governing document (CLAUDE.md) has not been located, only the handoff that quotes it. Most Field Notes found comply; two do not (FN-1.3 lacks a Symbol, FN 5.1 lacks a source line)."
+    },
+    {
+      "id": "ethics.archive-complicity",
+      "property": "shared",
+      "claim": "Documentation participates in the harm it describes.",
+      "status": "reported",
+      "previous_status": "reported",
+      "source": "CLAUDE.md and collaborator dossier",
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/session-handoff_2026-05_received-2026-11-28.html",
+          "location": "§07 The Almanac: 'Documentation participates in the harm it describes.'",
+          "bearing": "states verbatim"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/faulkneresque_received-2026-11-28T1910.pdf",
+          "location": "§1 Core Principles, 2 'Witness and Complicity': 'Documentation itself participates in the extraction of stories.'",
+          "bearing": "supports"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/how-to-steal-the-moon.html",
+          "location": "Failure Modes: Lens Rupture (outsider documentation mutates the protection)",
+          "bearing": "enacted as a rule"
+        }
+      ],
+      "notes": "Now found in two of Mazze's documents and enacted in the rulebook. Both documents are handoff or framework documents, not CLAUDE.md, so the status stays reported."
+    },
+    {
+      "id": "novel.chapter-04.canonical-draft",
+      "property": "go-south-for-cunning",
+      "claim": "Which Chapter Four draft is canon.",
+      "status": "open",
+      "options": [
+        "ch04 draft v1.0.0",
+        "ch04 draft v1.1.0",
+        "the May handoff's Chapter Four"
+      ],
+      "source": "project-files:go-south-for-cunning/sources/ch04-the-south-branch-draft-v1.0.0.md; ch04-the-south-branch-draft-v1.1.0.md",
+      "last_verified": "2026-11-28",
+      "notes": "Asked 2026-11-28 17:57 UTC, unanswered. v1.1.0 is the tighter cut (2,222 vs 2,706 words), with more dialogue and two footnotes. Declaring either canon is Mazze's decision."
+    },
+    {
+      "id": "novel.chapter-04.handoff-summary",
+      "property": "go-south-for-cunning",
+      "claim": "In Chapter Four the mole carries the third section of the threshold index south; Satina pockets the blue bottle; Cass recognises the gait at the bottle tree on Eulah's path.",
+      "status": "open",
+      "source": "project-files:go-south-for-cunning/sources/session-handoff_2026-05_received-2026-11-28.html",
+      "source_location": "§04 Chapter Four; §07 The Almanac 'Current damage'; §07 The Bottle 'Current state'",
+      "conflicts_with": [
+        "novel.chapter-04.status"
+      ],
+      "last_verified": "2026-11-28",
+      "notes": "Both drafts differ: the loss is the founding Appalachia and Piedmont pages, taken from the black-gum dead-drop; the threshold index is not mentioned; the bottle is set down, not pocketed (v1.1.0 'setting down a blue bottle', v1.0.0 'carrying a blue bottle', both of the night before); Eulah lives behind crepe myrtle three hours away and has been estranged from Satina for eleven years; there is no bottle-tree gait line. The drafts outrank the handoff under §2 only once one is chosen as canon."
+    },
+    {
+      "id": "novel.invocation.status",
+      "property": "go-south-for-cunning",
+      "claim": "Invocation is complete.",
+      "status": "verified",
+      "previous_status": "reported (canon table)",
+      "source": "repo@605b9f5:mazze-leczzare-arc/content/chapters/invocation.json",
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/claude-project-chapters_copied-2026-11-28T1920/GoSouthForCunning_ARC_Preview_added-2026-04-09.pdf",
+          "location": "'INVOCATION' section of the 19-page PDF (created 2026-03-22; added to the Claude project 2026-04-09)",
+          "bearing": "authored artifact"
+        }
+      ]
+    },
+    {
+      "id": "novel.chapter-01.status",
+      "property": "go-south-for-cunning",
+      "claim": "Chapter 1 — The Waystation is complete.",
+      "status": "verified",
+      "previous_status": "verified in project inventory (canon table)",
+      "source": "repo@605b9f5:mazze-leczzare-arc/content/chapters/ch01-waystation.json",
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/claude-project-chapters_copied-2026-11-28T1920/GoSouthForCunning_ARC_Preview_added-2026-04-09.pdf",
+          "location": "'CHAPTER ONE · The Waystation', Field Notes 1.1 Crossroads, Standard; 1.2 Domestic Wards, Coastal; 1.3 On Bargainers",
+          "bearing": "authored artifact"
+        }
+      ]
+    },
+    {
+      "id": "novel.chapter-02.status",
+      "property": "go-south-for-cunning",
+      "claim": "Chapter 2 — The Accommodation is complete.",
+      "status": "verified",
+      "previous_status": "reported",
+      "source": "project-files:go-south-for-cunning/sources/claude-project-chapters_copied-2026-11-28T1920/ch02theaccommodationdraft_added-2026-04-18.pdf",
+      "last_verified": "2026-11-28",
+      "notes": "Verified in v0.2.1 from the draft in Mazze's older Go South for Cunning Claude project, copied unchanged into the project folder on 2026-11-28 (3,648 words by wc -w). v0.2.0 had marked it reported because no draft had been found yet.",
+      "source_location": "whole file, 10 pages (PDF created 2026-04-18): Field Notes 2.1 On Perpetuity, Terms of; 2.2 On Gifts at Thresholds; 2.3 On Beautiful Things; 2.4 On Omniscience, Limits of"
+    },
+    {
+      "id": "novel.chapter-03.status",
+      "property": "go-south-for-cunning",
+      "claim": "Chapter 3 — The Coterie is complete.",
+      "status": "verified",
+      "previous_status": "reported",
+      "source": "project-files:go-south-for-cunning/sources/claude-project-chapters_copied-2026-11-28T1920/ch03-the-coterie-draft_added-2026-04-19.md",
+      "last_verified": "2026-11-28",
+      "notes": "Verified in v0.2.1 from the draft in Mazze's older Go South for Cunning Claude project, copied unchanged into the project folder on 2026-11-28 (2,749 words by wc -w). v0.2.0 had marked it reported because no draft had been found yet.",
+      "source_location": "whole file: Field Note 3.1 On the Body in Perpetuity through Satina's 'Tell me everything.'"
+    },
+    {
+      "id": "novel.chapter-03.field-notes",
+      "property": "go-south-for-cunning",
+      "claim": "Chapter Three's Field Notes.",
+      "status": "open",
+      "options": [
+        "FN 3.1 'On the Body in Perpetuity' (handoff)",
+        "FN 3.1–3.3 coterie plates: Lío, Delia, Cass"
+      ],
+      "source": "session-handoff.html §04 Chapter Three; project-files:go-south-for-cunning/sources/fn-3-coterie-plates_received-2026-11-28.html",
+      "last_verified": "2026-11-28",
+      "notes": "The handoff gives Chapter Three one Field Note, 3.1 'On the Body in Perpetuity'. The coterie plates file numbers three entries 3.1 'On the Bookkeeper at the Crossroads', 3.2 'On the Weather-Worker of the Lowcountry', 3.3 'On the One Who Stands in the Threshold'. v0.2.1: the Chapter Three draft itself carries only 3.1 'On the Body in Perpetuity', so the coterie plates' 3.1–3.3 numbering is the outlier. Whether the plates are renumbered or become chapter Field Notes is Mazze's call.",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/claude-project-chapters_copied-2026-11-28T1920/ch03-the-coterie-draft_added-2026-04-19.md",
+          "location": "opening block: one Field Note, 3.1 'On the Body in Perpetuity'",
+          "bearing": "authored chapter has one Field Note, matching the handoff"
+        }
+      ]
+    },
+    {
+      "id": "character.satina.surname",
+      "property": "shared",
+      "claim": "Satina's surname spelling.",
+      "status": "open",
+      "options": [
+        "Sandelarr",
+        "Sandelaar"
+      ],
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/session-handoff_2026-05_received-2026-11-28.html",
+          "location": "§01, §05",
+          "bearing": "Sandelarr"
+        },
+        {
+          "source": "canon/v0.1.0/PROJECT_CANON.md",
+          "location": "§3",
+          "bearing": "Sandelarr"
+        },
+        {
+          "source": "repo@605b9f5:mazze-leczzare-arc/content/art/gallery.json",
+          "location": "l.6 cover caption",
+          "bearing": "Sandelarr"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/plate_satina-moon-thief_received-2026-11-28.dc.html",
+          "location": "plate title 'Satina Sandelaar'",
+          "bearing": "Sandelaar"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/images_received-2026-11-28T1827/08_IMG_0551.jpeg",
+          "location": "spread title 'THE FALL OF SATINA SANDELAAR' (viewed directly); body text is garbled generated lettering",
+          "bearing": "Sandelaar"
+        },
+        {
+          "source": "go-south-for-cunning/status-map_v1.1.0_2026-11-28.md",
+          "location": "Conflicts 1 (secondary report of claude.ai project notes, 2026-09-07, 'canon spelling confirmed'; and a Dec 2025 Drive draft 'Sandivestan')",
+          "bearing": "Sandelaar (secondary, not read first-hand here)"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/claude-project-chapters_copied-2026-11-28T1920/GoSouthForCunning_ARC_Preview_added-2026-04-09.pdf",
+          "location": "Chapter One: '\"Madame Sandelarr.\"'",
+          "bearing": "Sandelarr"
+        },
+        {
+          "source": "coordinator report, 2026-11-28 19:21 UTC",
+          "location": "an image filename in the older Claude project (not seen first-hand here)",
+          "bearing": "Sandelaar (secondary)"
+        }
+      ],
+      "notes": "Both spellings appear in Mazze's own work. Picking one is Mazze's decision."
+    },
+    {
+      "id": "platform.arc.subdomain",
+      "property": "arc-reader",
+      "claim": "The ARC reader's intended subdomain is arc.mazzleczzare.com.",
+      "status": "open",
+      "source": "canon/v0.1.0/PROJECT_CANON.md §9; session-handoff.html §03",
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "repo@605b9f5:mazze-leczzare-arc/",
+          "location": "README.md l.4 and l.32, _headers l.6, workers/poll-worker.js l.14, wrangler.toml l.11",
+          "bearing": "same spelling, five places"
+        }
+      ],
+      "notes": "Mazze's domain is spelled mazzeleczzare.com, and status map v1.1.0 found that the only Cloudflare zone is mazzeleczzare.com. 'mazzleczzare' is probably a typo carried from the handoff into the code. Not changed anywhere; the fix belongs in its own PR on his word."
+    },
+    {
+      "id": "ttrpg.roles",
+      "property": "how-to-steal-the-moon",
+      "claim": "Roles are Caller, Witness, Keeper and Challenger.",
+      "status": "open",
+      "previous_status": "reported (canon §8)",
+      "source": "canon/v0.1.0/PROJECT_CANON.md §8",
+      "conflicts_with": [
+        "ttrpg.rotation"
+      ],
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/how-to-steal-the-moon.html",
+          "location": "Setup step 3 and The Roles: Witness, Challenger, Keeper; each turn a player acts as the Mover",
+          "bearing": "three roles, no Caller"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/field-almanac-plate001.jpeg",
+          "location": "lower band: Witness, Challenger, Keeper (viewed directly)",
+          "bearing": "three roles"
+        },
+        {
+          "source": "repo@605b9f5:docs/system/space-ops.md",
+          "location": "l.68 'Roles: Witness / Challenger / Keeper.'",
+          "bearing": "three roles"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/card-system_v2.html",
+          "location": "Role — 3",
+          "bearing": "three role cards"
+        }
+      ],
+      "notes": "'Caller' appears in no source in the project folder or the repo except canon v0.1.0 itself. Whether the per-turn Mover is what v0.1.0 meant by Caller is not settled here."
+    },
+    {
+      "id": "ttrpg.rotation",
+      "property": "how-to-steal-the-moon",
+      "claim": "Play is rotation-based.",
+      "status": "verified",
+      "previous_status": "reported (canon §8)",
+      "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/how-to-steal-the-moon.html",
+      "source_location": "Setup step 3: 'Roles rotate every three cells.'; Rotation handoff steps",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "ttrpg.failure-modes.count",
+      "property": "how-to-steal-the-moon",
+      "claim": "There are five failure modes.",
+      "status": "verified",
+      "previous_status": "reported (canon §8)",
+      "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/how-to-steal-the-moon.html",
+      "source_location": "The Failure Modes: Debt Inversion, Lens Rupture, Threshold Drift, Countermeasure Fatigue, Archive Backlash; cell slip codes DI LR TD CF AB",
+      "conflicts_with": [
+        "ttrpg.failure-modes.names"
+      ],
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "ttrpg.failure-modes.names",
+      "property": "how-to-steal-the-moon",
+      "claim": "The five failure modes are Debt Inversion, Lens Rupture, Threshold Drift, Countermeasure Fatigue and Archive Backlash.",
+      "status": "open",
+      "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/how-to-steal-the-moon.html",
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/field-almanac-plate001.jpeg",
+          "location": "left column 'Failure Modes': Erasure, Extraction, Isolation, Distortion, Abandonment (viewed directly)",
+          "bearing": "different names"
+        },
+        {
+          "source": "Mazze's claude.ai memory, area go-south-for-cunning ([stated] line, read 2026-11-28)",
+          "location": "'five failure modes (Debt Inversion, Lens Rupture, Threshold Drift, Countermeasure Fatigue, Archive Backlash)' listed as active instruments",
+          "bearing": "rulebook names (memory, lowest precedence)"
+        }
+      ],
+      "notes": "Rulebook, cards and cell slip agree with each other; plate GSC-001 uses a different set of five. v0.2.2: his own memory lists the rulebook's names as active; the plate's names may be in-world or older. Still his call."
+    },
+    {
+      "id": "ttrpg.endings",
+      "property": "how-to-steal-the-moon",
+      "claim": "The game has three endings.",
+      "status": "reported",
+      "previous_status": "reported (canon §8)",
+      "source": "canon/v0.1.0/PROJECT_CANON.md §8",
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/how-to-steal-the-moon.html",
+          "location": "End Conditions table: Soft Win, Hard Win, Pyrrhic Win, Loss",
+          "bearing": "three wins plus a loss"
+        }
+      ],
+      "notes": "The rulebook has three win outcomes and one loss. Whether 'three endings' means the three wins is not stated anywhere."
+    },
+    {
+      "id": "ttrpg.loss-condition",
+      "property": "how-to-steal-the-moon",
+      "claim": "The loss condition.",
+      "status": "open",
+      "options": [
+        "Three or more cells carry unresolved Backlash or Lens Rupture",
+        "Three or more collapsed regions"
+      ],
+      "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/how-to-steal-the-moon.html",
+      "source_location": "End Conditions table (first option) vs Quick Reference (second option)",
+      "last_verified": "2026-11-28",
+      "notes": "The rulebook contradicts itself."
+    },
+    {
+      "id": "ttrpg.repair-moves",
+      "property": "how-to-steal-the-moon",
+      "claim": "The game has repair moves.",
+      "status": "reported",
+      "previous_status": "reported (canon §8)",
+      "source": "canon/v0.1.0/PROJECT_CANON.md §8",
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/how-to-steal-the-moon.html",
+          "location": "When Failure Triggers: 'Spend to stabilize'; Countermeasure Fatigue: 'a dedicated repair action'; 'A collapsed region cannot be repaired — only mourned.'",
+          "bearing": "partial"
+        }
+      ],
+      "notes": "Repair exists as mechanics inside failure handling; there is no named list of repair moves."
+    },
+    {
+      "id": "ttrpg.grid-loop",
+      "property": "how-to-steal-the-moon",
+      "claim": "The 7 × 7 grid is the game loop.",
+      "status": "verified",
+      "previous_status": "reported (canon §8)",
+      "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/how-to-steal-the-moon.html",
+      "source_location": "The Object: 'The game is filling the grid.'; Quick Reference 'Grid full = moon stolen.'",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "ttrpg.card-count",
+      "property": "how-to-steal-the-moon",
+      "claim": "The card system specifies 66 cards.",
+      "status": "verified",
+      "previous_status": "provisional (canon §8)",
+      "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/card-system_v2.html",
+      "source_location": "header and filter bar; 24+14+14+10+3+1 = 66",
+      "last_verified": "2026-11-28",
+      "notes": "Verifies what the specification says. The final count and taxonomy are still Mazze's decision (ttrpg.card-types)."
+    },
+    {
+      "id": "ttrpg.card-format",
+      "property": "how-to-steal-the-moon",
+      "claim": "Cards are 80 × 120 mm, linen finish, 350 gsm minimum.",
+      "status": "verified",
+      "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/card-system_v2.html",
+      "source_location": "Production Specification › Format",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "ttrpg.coin",
+      "property": "how-to-steal-the-moon",
+      "claim": "The custom coin is 25 mm antique copper.",
+      "status": "verified",
+      "previous_status": "provisional (canon §8)",
+      "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/card-system_v1.html; card-system_v2.html",
+      "source_location": "Production Specification › Custom coin",
+      "last_verified": "2026-11-28",
+      "notes": "The same line also gives 14 per set, a pledge tier and a unit cost. Those are production quantities and campaign scope, which §11 keeps as Mazze's decision; they are recorded here as what the spec says, not as canon."
+    },
+    {
+      "id": "ttrpg.cell-slip",
+      "property": "how-to-steal-the-moon",
+      "claim": "Cell-fill slips are 72 × 44 mm.",
+      "status": "verified",
+      "previous_status": "provisional (canon §8)",
+      "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/cell-slip.html",
+      "source_location": "'Physical: 72mm × 44mm · Print A4 → 15 slips per sheet'",
+      "last_verified": "2026-11-28",
+      "notes": "cell-slip.html and cellslip.html are byte-identical. The slip sets text at 3.5–5.5 px (see OPEN_THREADS v0.2.0, accessibility)."
+    },
+    {
+      "id": "ttrpg.board",
+      "property": "how-to-steal-the-moon",
+      "claim": "The board is 18 × 18 inches, folding to 9 × 9 inches.",
+      "status": "provisional",
+      "previous_status": "provisional (canon §8)",
+      "source": "canon/v0.1.0/PROJECT_CANON.md §8",
+      "artifact_required": "board production specification",
+      "last_verified": "2026-11-28",
+      "notes": "No board specification found in the rulebook, card system or slips. The rulebook says 'Print or draw the blank 7×7 grid.'"
+    },
+    {
+      "id": "almanac.regions",
+      "property": "shared",
+      "claim": "The seven regions.",
+      "status": "open",
+      "options": [
+        "Appalachia, Piedmont, Bogs & blackwater, Lowcountry, Bayous, Everglades, Crossroads",
+        "Appalachia, Piedmont, Tidewaters, Lowcountry, Gulf Coast, River Basin, Crossroads"
+      ],
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/almanac-research-report_received-2026-11-28.md",
+          "location": "21-page expansion headings",
+          "bearing": "first list"
+        },
+        {
+          "source": "repo@605b9f5:artifacts/symbols/*.svg",
+          "location": "seven symbol files",
+          "bearing": "first list"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/how-to-steal-the-moon.html",
+          "location": "The Object; Quick Reference",
+          "bearing": "second list"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/card-system_v2.html",
+          "location": "e.g. 'Storm Surge Line', region 'Gulf Coast'",
+          "bearing": "second list"
+        }
+      ],
+      "notes": "The v0.1.0 canon names no regions, only the count of seven. Changing or fixing the region list touches the 7 × 7 structure, which §11 keeps as Mazze's decision."
+    },
+    {
+      "id": "narrative.transmedia-grammar",
+      "property": "shared",
+      "claim": "Shared transmedia grammar: Region → Threshold → Encounter → Exchange → Cost → Witness → Record → Distortion.",
+      "status": "provisional",
+      "previous_status": "provisional (canon §5)",
+      "source": "canon/v0.1.0/PROJECT_CANON.md §5",
+      "last_verified": "2026-11-28",
+      "notes": "Kept provisional as in v0.1.0. v0.2.0 recorded a conflict with the Stratigraphic Crossroads Framework; v0.2.2 withdraws that framing. Both are live; how they map is open (narrative.pressures-grammar-mapping)."
+    },
+    {
+      "id": "narrative.stratigraphic-crossroads",
+      "property": "go-south-for-cunning",
+      "claim": "Narrative structure follows four pressures (Contract, Naming, Witness, Return) over a stratigraphic story map (Air, Present Horizon, Accumulated Strata, Bedrock).",
+      "status": "reported",
+      "source": "project-files:go-south-for-cunning/sources/faulkneresque_received-2026-11-28T1910.pdf",
+      "source_location": "§2 Narrative Mechanics",
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "repo@605b9f5:docs/system/space-ops.md",
+          "location": "§2 'Map four pressures'; bedrock check",
+          "bearing": "same engine in the repo"
+        },
+        {
+          "source": "project chat, Mazze, 2026-11-28 19:23 UTC",
+          "location": "'Remember faulkneresque'",
+          "bearing": "his instruction to keep the framework in view"
+        },
+        {
+          "source": "Mazze's claude.ai memory, area go-south-for-cunning ([stated] line, read 2026-11-28)",
+          "location": "'Active instruments: \"The Stratigraphic Crossroads\" (story engine)…'",
+          "bearing": "an active instrument"
+        }
+      ],
+      "notes": "A live instrument: Mazze's story engine. Status stays reported because it is a framework document, not canon. v0.2.0 framed it as a conflict with §5; v0.2.2 withdraws that. The open question is how its four pressures map onto the eight-stage grammar (narrative.pressures-grammar-mapping), not which one wins."
+    },
+    {
+      "id": "platform.almanac-digital",
+      "property": "southern-cunning-field-almanac",
+      "claim": "A full digital Almanac on Astro 6 + Cloudflare Durable Objects.",
+      "status": "reported",
+      "previous_status": "reported (canon §9, 'not yet scoped')",
+      "source": "project-files:go-south-for-cunning/sources/almanac-pitch_received-2026-11-28.md",
+      "source_location": "l.70 'The Almanac is built on Astro 6 and Cloudflare Durable Objects'",
+      "last_verified": "2026-11-28",
+      "notes": "The pitch speaks of it as built. No Astro or Durable Objects code is in the official repo, so it stays reported and separate from the ARC reader."
+    },
+    {
+      "id": "design.fonts-locked",
+      "property": "shared",
+      "claim": "Font families are locked to Cinzel Decorative, Cinzel, IM Fell English and Spectral.",
+      "status": "reported",
+      "previous_status": "locked (canon §10)",
+      "source": "session-handoff.html §02 (attributed to CLAUDE.md)",
+      "artifact_required": "CLAUDE.md design-system section",
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/plate_satina-moon-thief_received-2026-11-28.dc.html",
+          "location": "font stack Cormorant / EB Garamond; violet and silver palette; filed 'Outside the Register'",
+          "bearing": "differs"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/almanac-pitch_received-2026-11-28.md",
+          "location": "Cipher Gothic design system",
+          "bearing": "differs"
+        }
+      ],
+      "notes": "Status label added for consistency with §1; the lock itself is unchanged. Whether the moon-thief plate's type is a deliberate exception is not stated."
+    },
+    {
+      "id": "design.accessibility-tokens",
+      "property": "shared",
+      "claim": "Rust text on dark grounds uses --rust-accessible; cost labels use --fn-cost-label; opacity is never used for text hierarchy.",
+      "status": "verified",
+      "previous_status": "locked (canon §10)",
+      "source": "project-files:go-south-for-cunning/sources/how-to-steal-the-moon_received-2026-11-28/ACCESSIBILITY-RULES-TCF.pdf",
+      "source_location": "Corrected Token Additions (--rust-accessible #c4674e, --fn-cost-label #d4845a); Anti-patterns 1, 2 and 4; last updated 2026-03-29",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "character.cass.depiction",
+      "property": "shared",
+      "claim": "Cass is a person; the person in working image 01 is canon and the furred-animal Cass in working image 04 is not.",
+      "status": "verified",
+      "source": "DEC-2026-11-28-001 (Mazze, 2026-11-28 18:59 UTC: 'Person Cass is canon')",
+      "last_verified": "2026-11-28",
+      "notes": "Recorded decision. Images remain working images that may be reworked (Mazze, 2026-11-28)."
+    },
+    {
+      "id": "art.wf-06.monogram",
+      "property": "shared",
+      "claim": "The Dürer-style 'AD' monogram on working image 06 is intentional.",
+      "status": "verified",
+      "source": "DEC-2026-11-28-002 (Mazze, 2026-11-28 18:43 UTC)",
+      "last_verified": "2026-11-28",
+      "notes": "Viewed directly: a large A over a smaller D with a fleur-de-lis above, centred below the frame. It is a period mark inside the fiction, not an attribution to Dürer."
+    },
+    {
+      "id": "novel.continuity.devil-departure",
+      "property": "go-south-for-cunning",
+      "claim": "How long the Devil stays in Satina's room on the night of Chapter Two.",
+      "status": "open",
+      "options": [
+        "He leaves right after setting down the bottle (Chapter Two)",
+        "He lies in the bed part of the night (Chapter Three)"
+      ],
+      "source": "project-files:go-south-for-cunning/sources/claude-project-chapters_copied-2026-11-28T1920/ch02theaccommodationdraft_added-2026-04-18.pdf; project-files:go-south-for-cunning/sources/claude-project-chapters_copied-2026-11-28T1920/ch03-the-coterie-draft_added-2026-04-19.md",
+      "last_verified": "2026-11-28",
+      "evidence": [
+        {
+          "source": "project-files:go-south-for-cunning/sources/claude-project-chapters_copied-2026-11-28T1920/ch02theaccommodationdraft_added-2026-04-18.pdf",
+          "location": "after FN 2.2: 'I'll leave you to think' … 'He opened the door.' … 'The door closed.'; closing: 'the Devil had not stayed long enough to confirm it'",
+          "bearing": "leaves at once"
+        },
+        {
+          "source": "project-files:go-south-for-cunning/sources/claude-project-chapters_copied-2026-11-28T1920/ch03-the-coterie-draft_added-2026-04-19.md",
+          "location": "the bed: 'where he'd settled for what had not been the full night but had been enough of the night'",
+          "bearing": "stayed part of the night"
+        }
+      ],
+      "notes": "Raised by the coordinator and checked here against both drafts. It may be a deliberate unreliability in Satina's reading of the room, but nothing says so. Recorded as open, not resolved."
+    },
+    {
+      "id": "narrative.pressures-grammar-mapping",
+      "property": "shared",
+      "claim": "How the Stratigraphic Crossroads' four pressures (Contract, Naming, Witness, Return) and strata map onto the eight-stage transmedia grammar (Region → … → Distortion).",
+      "status": "open",
+      "source": "canon/v0.1.0/PROJECT_CANON.md §5; project-files:go-south-for-cunning/sources/faulkneresque_received-2026-11-28T1910.pdf §2",
+      "last_verified": "2026-11-28",
+      "notes": "Not a choice between the two. Both name Witness. No source proposes a mapping, so none is proposed here; working one out is design work for Mazze to direct."
+    }
+  ],
+  "decisions_recorded": [
+    "DEC-2026-11-28-001",
+    "DEC-2026-11-28-002"
+  ],
+  "missing_artifacts": [
+    "PROJECT_CANON.md original or prior version",
+    "Chapter Five prose draft (only an ARC prototype exists)",
+    "CLAUDE.md design-system section (quoted in the handoff, not located)",
+    "the box-cover summary that gives 2–4 players",
+    "TTRPG board production specification",
+    "any source for the ~52,000-word Almanac figure"
+  ],
+  "artifacts_located_since_v0.1.0": [
+    "standalone Chapter Four draft: two versions, v1.0.0 and v1.1.0",
+    "TTRPG rulebook source: how-to-steal-the-moon.html and .pdf",
+    "TTRPG physical component specification, in part: card-system v1/v2 production spec, cell slip (no board spec)",
+    "Almanac repository: the official repo mazze93/southern-cunning-field-almanac is public; its markdown is 6,113 words",
+    "Invocation, Chapter One, Chapter Two and Chapter Three drafts, in Mazze's older Go South for Cunning Claude project (copied into the project folder 2026-11-28)"
+  ]
+}
