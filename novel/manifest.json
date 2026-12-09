@@ -1,0 +1,149 @@
+{
+  "schema": "gsfc-manuscript-manifest/1",
+  "title": "Go South for Cunning",
+  "updated": "2026-12-05",
+  "note": "Order here is reading order. Each file is the record; the Scrivener project is built from this list.",
+  "units": [
+    {
+      "id": "invocation",
+      "binder_title": "Invocation",
+      "file": "chapters/00-invocation.md",
+      "status": "arc-draft",
+      "compile": true,
+      "synopsis": "",
+      "source": {
+        "kind": "arc-reader-json",
+        "path": "mazze93/southern-cunning-field-almanac@main:mazze-leczzare-arc/content/chapters/invocation.json",
+        "git_blob": "1b9fd7dce47941a54d6e873c866ebd6837475823"
+      },
+      "conversion": "JSON blocks to Markdown; <em> to *; display block kept behind <!-- display -->. Text otherwise unchanged.",
+      "sha256": "d607af763b42e8bb74ea1c9bd14d2a180bc06c8292ab6ec812fc8124f7bd57a9",
+      "words": 366
+    },
+    {
+      "id": "ch01",
+      "binder_title": "Chapter One: The Waystation",
+      "file": "chapters/01-the-waystation.md",
+      "status": "arc-draft",
+      "compile": true,
+      "synopsis": "",
+      "source": {
+        "kind": "arc-reader-json",
+        "path": "mazze93/southern-cunning-field-almanac@main:mazze-leczzare-arc/content/chapters/ch01-waystation.json",
+        "git_blob": "0d537cc8457c2d8f29aabd77344e1c3ff68f3439",
+        "also": "mazze93/southern-cunning-field-almanac@main:mazze-leczzare-arc/content/almanac/field-notes.json (blob 49f6624e1956cbac42c165d8155ef65bdd230fec)"
+      },
+      "conversion": "JSON blocks to Markdown. Field notes 1.1-1.3 composed from field-notes.json in the Chapter Three blockquote layout (labels in JSON order). Reader polls left out. Text otherwise unchanged.",
+      "sha256": "ac40bb32ba8ca39f685ef869c737578bce51a0a898cf9b0a3fc63792e0f3ff62",
+      "words": 1376
+    },
+    {
+      "id": "ch02",
+      "binder_title": "Chapter Two: The Accommodation",
+      "file": "chapters/02-the-accommodation.md",
+      "status": "draft",
+      "compile": true,
+      "synopsis": "",
+      "source": {
+        "kind": "project-files",
+        "path": "go-south-for-cunning/sources/claude-project-chapters_copied-2026-11-28T1920/ch02theaccommodationdraft_added-2026-04-18.pdf",
+        "sha256": "53ec84eae9d23fa606f6aeb63e2dccd3276efaa81a42403864b650b21608edcb",
+        "added": "2026-04-18"
+      },
+      "conversion": "Rebuilt from the PDF layout: rules to ---, indented block to blockquote, italic face to *, paragraphs from line spacing. Field-note line breaks before each label are reconstructed (the PDF runs them together). Word sequence checked against the PDF's text extraction: no differences beyond quote-mark spacing.",
+      "sha256": "bebec4ce0e51bc024a1498b1c872d9bddf4611a4f9b8f5d3d8b6b73f95c697f8",
+      "words": 3673
+    },
+    {
+      "id": "ch03",
+      "binder_title": "Chapter Three: The Coterie",
+      "file": "chapters/03-the-coterie.md",
+      "status": "draft",
+      "compile": true,
+      "synopsis": "",
+      "source": {
+        "kind": "project-files",
+        "path": "go-south-for-cunning/sources/claude-project-chapters_copied-2026-11-28T1920/ch03-the-coterie-draft_added-2026-04-19.md",
+        "sha256": "11f3e5aef59f34540ed9918aa0e34e99f4f831c94b1f3901a8be5280b60b63a9",
+        "added": "2026-04-19"
+      },
+      "conversion": "Byte-for-byte copy.",
+      "sha256": "11f3e5aef59f34540ed9918aa0e34e99f4f831c94b1f3901a8be5280b60b63a9",
+      "words": 2758
+    },
+    {
+      "id": "ch04",
+      "binder_title": "Chapter Four: The South Branch (three drafts, none chosen)",
+      "status": "canon-open",
+      "compile": false,
+      "synopsis": "Not canon-ruled. Kept side by side; which one is Chapter Four is the author's call.",
+      "open_calls": "See go-south-for-cunning/sources/stratum-handoff_ch04_received-2026-12-02T0648Z.md and ch04-voice-and-structure-brief_v1.0.1_2026-11-29.md in the project files.",
+      "variants": [
+        {
+          "id": "ch04-v1.0.0",
+          "binder_title": "Ch4 draft v1.0.0",
+          "file": "chapters/04-the-south-branch/ch04_draft-v1.0.0.md",
+          "status": "draft",
+          "compile": false,
+          "synopsis": "Uploaded 2026-11-28. Not canon-ruled. Kept side by side; which one is Chapter Four is the author's call.",
+          "source": {
+            "kind": "project-files",
+            "path": "go-south-for-cunning/sources/ch04-the-south-branch-draft-v1.0.0.md",
+            "sha256": "d8c00cbab62fb36a2b77011c2b1079204395efd509968d7d1ec225bfdc9b3443",
+            "received": "2026-11-28"
+          },
+          "conversion": "Byte-for-byte copy.",
+          "sha256": "d8c00cbab62fb36a2b77011c2b1079204395efd509968d7d1ec225bfdc9b3443",
+          "words": 2703
+        },
+        {
+          "id": "ch04-v1.1.0",
+          "binder_title": "Ch4 draft v1.1.0",
+          "file": "chapters/04-the-south-branch/ch04_draft-v1.1.0.md",
+          "status": "draft",
+          "compile": false,
+          "synopsis": "Uploaded 2026-11-28; adds footnotes [^1] [^2]. Not canon-ruled. Kept side by side; which one is Chapter Four is the author's call.",
+          "source": {
+            "kind": "project-files",
+            "path": "go-south-for-cunning/sources/ch04-the-south-branch-draft-v1.1.0.md",
+            "sha256": "5e30870687fd65acf4b3ff4905526f12e41320d3a308b08270ca0577b3c2a630",
+            "received": "2026-11-28"
+          },
+          "conversion": "Byte-for-byte copy.",
+          "sha256": "5e30870687fd65acf4b3ff4905526f12e41320d3a308b08270ca0577b3c2a630",
+          "words": 2213
+        },
+        {
+          "id": "ch04-revised",
+          "binder_title": "Ch4 revised (received 2026-11-29)",
+          "file": "chapters/04-the-south-branch/ch04_revised_received-2026-11-29.md",
+          "status": "draft",
+          "compile": false,
+          "synopsis": "Pasted by the author 2026-11-29. Footnote [^2] is defined but no longer referenced. Not canon-ruled. Kept side by side; which one is Chapter Four is the author's call.",
+          "source": {
+            "kind": "project-files",
+            "path": "go-south-for-cunning/sources/ch04-the-south-branch_revised_received-2026-11-29T0102Z.md",
+            "sha256": "0169eb330732b2e3d3fa685d9e93a48fc28e9716d1d6c3431641185b5ca3ef44",
+            "received": "2026-11-29T01:02Z"
+          },
+          "conversion": "Byte-for-byte copy, including the provenance header added when it was saved.",
+          "sha256": "0169eb330732b2e3d3fa685d9e93a48fc28e9716d1d6c3431641185b5ca3ef44",
+          "words": 2517
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "binder_title": "Chapter Five",
+      "file": null,
+      "status": "unwritten",
+      "compile": false,
+      "synopsis": "Unwritten. The prototype page is titled 'The House That Stayed', which may be the working title.",
+      "source": {
+        "kind": "none",
+        "path": "no prose draft; an arrival-scene prototype exists as HTML (go-south-for-cunning/sources/arc-prototype_ch05-house-that-stayed_received-2026-11-28.html)"
+      },
+      "conversion": "Empty document in the binder to write into."
+    }
+  ]
+}
