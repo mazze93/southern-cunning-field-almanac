@@ -1,0 +1,5 @@
+# Prose diffs by word, not by line: `git diff --word-diff` reads each paragraph as one line.
+*.md   text eol=lf diff=markdown
+*.json text eol=lf
+*.py   text eol=lf
+*.rtf  binary
