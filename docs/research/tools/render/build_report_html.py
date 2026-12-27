@@ -4,6 +4,12 @@ in the design system of plate GSC-001.
 Usage:
   python3 -I build_report_html.py REPORT.md OUT.html            # full document (repo copy)
   python3 -I build_report_html.py REPORT.md OUT.html --fragment # body-only (Artifact preview)
+  python3 -I build_report_html.py REPORT.md OUT.html --regions  # page v1.1.0: regions open and close
+
+--regions wraps each region of the 21-page expansion (the "… spreads" h4
+sections) in a <details> element, closed on load, and inlines
+report-regions.css and regions.js. Without it the output is the v1.0.0 page,
+byte for byte, so the committed v1.0.0 build stays reproducible.
 
 The build refuses to write if any token pair fails contrast (contrast.py).
 Report text is never altered: every visible word comes from the Markdown, and
@@ -193,8 +199,11 @@ def cell_of(p: Para) -> tuple[str, list] | None:
 class Renderer:
     """Walks blocks in order; keeps just enough state to group cards and lists."""
 
-    def __init__(self, blocks: list):
+    def __init__(self, blocks: list, regions: bool = False):
         self.blocks = blocks
+        self.regions = regions      # page v1.1.0: wrap each "… spreads" region in <details>
+        self.region_open = False
+        self.region_tools_done = False
         self.out: list[str] = []
         self.toc: list[tuple[int, str, str, str]] = []  # (level, id, text, numeral)
         self.h2_count = 0
@@ -205,12 +214,13 @@ class Renderer:
         i = 0
         while i < len(self.blocks):
             i = self.step(i)
+        self.close_region()
         return "".join(self.out)
 
     def step(self, i: int) -> int:
         b = self.blocks[i]
         if isinstance(b, Heading):
-            self.heading(b)
+            self.heading(i, b)
             return i + 1
         if isinstance(b, Para):
             return self.para(i, b)
@@ -229,11 +239,16 @@ class Renderer:
     def caption_for(self, t: Table) -> str | None:
         return None  # captions would add words not in the report; headings above each table name it
 
-    def heading(self, h: Heading) -> None:
+    def heading(self, i: int, h: Heading) -> None:
+        if h.level <= 4:
+            self.close_region()
         if h.level == 1:
             self.title = h.text
             return
         hid = slug(h.text)
+        if self.regions and h.level == 4 and plain(h.text).endswith(" spreads"):
+            self.open_region(i, hid, h)
+            return
         if h.level == 2:
             numeral = ROMAN[self.h2_count]
             if self.h2_count:
@@ -246,6 +261,36 @@ class Renderer:
         if h.level == 3:
             self.toc.append((3, hid, plain(h.text), ""))
         self.out.append(f'<h{h.level} id="{hid}">{inline(h.text)}</h{h.level}>')
+
+    # ── Page v1.1.0 regions ──────────────────────────────────────────────
+
+    def spread_count(self, i: int) -> int:
+        """Spreads under the heading at i, up to the next heading of level 4 or above."""
+        n = 0
+        for b in self.blocks[i + 1:]:
+            if isinstance(b, Heading) and b.level <= 4:
+                break
+            if isinstance(b, Para) and (ct := card_title(b)) and ct[0].endswith(" spread"):
+                n += 1
+        return n
+
+    def open_region(self, i: int, hid: str, h: Heading) -> None:
+        if not self.region_tools_done:
+            # Toolbar words are not report text: data-derived keeps them out of the verifier.
+            self.out.append('<div class="region-tools" data-derived hidden>'
+                            '<button type="button" data-regions="open">Open all regions</button>'
+                            '<button type="button" data-regions="close">Close all regions</button></div>')
+            self.region_tools_done = True
+        n = self.spread_count(i)
+        count = f'<span class="count" data-derived>{n} spread{"" if n == 1 else "s"}</span>'
+        self.out.append(f'<details class="region"><summary><h4 id="{hid}">{inline(h.text)}</h4>'
+                        f'{count}</summary>')
+        self.region_open = True
+
+    def close_region(self) -> None:
+        if self.region_open:
+            self.out.append("</details>")
+            self.region_open = False
 
     def para(self, i: int, p: Para) -> int:
         nxt = self.blocks[i + 1] if i + 1 < len(self.blocks) else None
@@ -332,7 +377,7 @@ def index_rail(toc) -> str:
             f'<h2 id="index-title">Index</h2><ol>{"".join(items)}</ol></nav>')
 
 
-def colophon(meta: dict) -> str:
+def colophon(meta: dict, regions: bool = False) -> str:
     strip_keys = ("version", "status", "received", "cleaned", "cleaned_by", "source_file", "source_sha256")
     strip = "".join(f'<li><span class="k">{esc(k.replace("_", " "))}</span>{esc(str(meta[k]))}</li>'
                     for k in strip_keys)
@@ -351,16 +396,20 @@ def colophon(meta: dict) -> str:
         '<p>Rendered from almanac-research-report_v1.0.0.md by docs/research/tools/render/build_report_html.py. '
         'Design carried forward from plate GSC-001 (cover art, Series I Plate I). '
         'verify_render_text.py checks that every word of the report appears here unchanged and in order.</p>'
-        f'{orn.ROOTS}</footer>')
+        + ('<p>Page v1.1.0: each region of the 21-page almanac expansion opens and closes, '
+           'and every region opens when the page is printed.</p>' if regions else '')
+        + f'{orn.ROOTS}</footer>')
 
 
-def page(md_text: str, fragment: bool) -> str:
+def page(md_text: str, fragment: bool, regions: bool = False) -> str:
     fm, body = split_frontmatter(md_text)
     meta = parse_frontmatter(fm)
-    r = Renderer(parse_blocks(body))
+    r = Renderer(parse_blocks(body), regions)
     main_html = r.run()
     css = (HERE / "report.css").read_text(encoding="utf-8")
-    title = "Southern Cunning Research Report"
+    if regions:
+        css += "\n" + (HERE / "report-regions.css").read_text(encoding="utf-8")
+    title = "Southern Cunning Research Report" + (" v1.1.0" if regions else "")
     head = (f'<title>{title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
             f'<meta name="description" content="{esc(meta["title"])}, v{esc(meta["version"])}, '
             f'rendered in the design of plate GSC-001.">\n'
@@ -369,7 +418,9 @@ def page(md_text: str, fragment: bool) -> str:
             f'<link rel="stylesheet" href="{FONTS}">\n<style>\n{css}</style>\n')
     content = (f'<a class="skip" href="#report" data-derived>Skip to the report</a>\n<div class="plate">'
                f'{masthead(r.title, meta)}<div class="folio">{index_rail(r.toc)}'
-               f'<main id="report" tabindex="-1">{main_html}{colophon(meta)}</main></div></div>\n')
+               f'<main id="report" tabindex="-1">{main_html}{colophon(meta, regions)}</main></div></div>\n')
+    if regions:
+        content += f'<script>\n{(HERE / "regions.js").read_text(encoding="utf-8")}</script>\n'
     if fragment:
         return head + content
     return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
@@ -387,7 +438,8 @@ def main(argv: list[str]) -> int:
     if out.exists() and "--fragment" not in argv:
         print(f"refusing to overwrite {out}; write a new version instead", file=sys.stderr)
         return 1
-    out.write_text(page(src.read_text(encoding="utf-8"), "--fragment" in argv), encoding="utf-8")
+    out.write_text(page(src.read_text(encoding="utf-8"), "--fragment" in argv, "--regions" in argv),
+                   encoding="utf-8")
     print(f"wrote {out} ({out.stat().st_size:,} bytes)")
     return 0
 
