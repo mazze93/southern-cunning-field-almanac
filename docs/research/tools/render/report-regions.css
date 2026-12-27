@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Page layout v1.1.0: regions of the 21-page almanac expansion open and close.
+   Loaded only by `build_report_html.py --regions`, after report.css, so the
+   v1.0.0 page still rebuilds byte for byte without it.
+   Uses report.css tokens only; contrast.py already checks every one of them.
+   ========================================================================== */
+
+/* ── Region toolbar: Open all / Close all ─────────────────────────────────
+   Hidden in the markup and shown by regions.js, so it never appears as a
+   dead control when scripts are off. */
+.region-tools {
+  display: flex; flex-wrap: wrap; gap: 0.75rem;
+  margin: 1.5rem 0 0.5rem;
+}
+.region-tools[hidden] { display: none; }
+.region-tools button {
+  font-family: var(--font-display); font-size: var(--step--1);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--blue-text); background: var(--panel);
+  border: var(--hair); padding: 0.55rem 1rem; min-height: 44px; /* touch target */
+  cursor: pointer;
+}
+.region-tools button:hover { color: var(--parchment); }
+
+/* ── Region: one <details> per region, its h4 inside the summary ───────── */
+details.region { border-bottom: var(--hair); }
+details.region > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 1rem 0; min-height: 44px;
+}
+details.region > summary::-webkit-details-marker { display: none; }
+
+/* Marker: a blue chevron that turns when the region opens. Decorative,
+   since the summary itself is announced as expanded or collapsed. */
+details.region > summary::before {
+  content: "\25B8"; /* ▸ */
+  color: var(--blue-text); font-size: 1.1rem; line-height: 1;
+  flex: none; width: 1rem;
+  transition: transform 160ms ease;
+}
+details.region[open] > summary::before { transform: rotate(90deg); }
+
+details.region > summary h4 { margin: 0; flex: 1; min-width: 0; }
+details.region > summary .count {
+  flex: none;
+  font-family: var(--font-note); font-size: var(--step--1); color: var(--muted);
+  font-style: italic;
+}
+details.region[open] > summary { padding-bottom: 0.5rem; }
+details.region > .spread:last-child { margin-bottom: 1.5rem; }
+
+@media (max-width: 40rem) {
+  details.region > summary { flex-wrap: wrap; row-gap: 0.25rem; }
+  details.region > summary .count { flex-basis: 100%; padding-left: 1.75rem; }
+}
